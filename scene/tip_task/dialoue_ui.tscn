@@ -1,0 +1,118 @@
+[gd_scene load_steps=8 format=3 uid="uid://doieruyx0boiq"]
+
+[ext_resource type="Script" uid="uid://cclsnfivkib4x" path="res://Scripts/tip_task/dialogue_manager.gd" id="1_6s2m1"]
+[ext_resource type="Texture2D" uid="uid://6qaxqsirr38y" path="res://asset/sprites/muxiaojiang.png" id="2_hacnk"]
+[ext_resource type="Texture2D" uid="uid://b32se0psk6y5e" path="res://asset/sprites/renwu_kuang.png" id="3_ufpnx"]
+[ext_resource type="Texture2D" uid="uid://dlofu6cnnylbj" path="res://asset/sprites/bejing.png" id="4_3ax7a"]
+[ext_resource type="FontFile" uid="uid://b57648n77b6yb" path="res://asset/fonts/Uranus_Pixel_11Px(1).ttf" id="5_60o0l"]
+[ext_resource type="Texture2D" uid="uid://cspwlgno4pkwu" path="res://asset/sprites/duihuan_kuang.png" id="5_qdwcm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0pjvg"]
+texture = ExtResource("4_3ax7a")
+modulate_color = Color(0.513726, 0.513726, 0.513726, 1)
+
+[node name="dialoue_ui" type="Control" node_paths=PackedStringArray("name_textbox", "content_textbox", "avatar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6s2m1")
+name_textbox = NodePath("HBoxContainer/Panel/MarginContainer/VBoxContainer/name")
+content_textbox = NodePath("HBoxContainer/Panel/MarginContainer/VBoxContainer/content")
+avatar = NodePath("HBoxContainer/TextureRect")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -197.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+texture = ExtResource("2_hacnk")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/TextureRect"]
+modulate = Color(1, 1, 1, 0.847059)
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_3ax7a")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/TextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -30.165
+offset_top = -27.03
+offset_right = 13.835
+offset_bottom = -14.03
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.125, 1.215)
+texture = ExtResource("3_ufpnx")
+
+[node name="Panel" type="Panel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_0pjvg")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="name" type="Label" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_60o0l")
+theme_override_font_sizes/font_size = 36
+text = "天工开物"
+
+[node name="content" type="Label" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_60o0l")
+theme_override_font_sizes/font_size = 24
+text = "你是谁"
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.765
+offset_top = -17.32
+offset_right = 31.235
+offset_bottom = 3.67999
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.99, 1.055)
+texture = ExtResource("5_qdwcm")
+
+[connection signal="gui_input" from="HBoxContainer/Panel" to="." method="_on_click"]

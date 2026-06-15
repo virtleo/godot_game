@@ -1,0 +1,110 @@
+[gd_scene load_steps=5 format=3 uid="uid://cydjhn5wsj0g7"]
+
+[ext_resource type="Script" uid="uid://bxglkdtoh5ecf" path="res://scripts/evolve_process.gd" id="1_cn2mm"]
+[ext_resource type="Texture2D" uid="uid://b7s6i1y5p2auh" path="res://AssetBundle/Sprites/簇.jpg" id="2_qq4pk"]
+[ext_resource type="PackedScene" uid="uid://dsankpw4p8kmj" path="res://scenes/bucket.tscn" id="2_rtypk"]
+[ext_resource type="PackedScene" uid="uid://bctde45a51fdn" path="res://scenes/insect_3_range.tscn" id="4_l33kh"]
+
+[node name="evolve_process" type="Node2D"]
+script = ExtResource("1_cn2mm")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1478.0
+offset_top = -867.0
+offset_right = 488.0
+offset_bottom = 279.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_qq4pk")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(3, 0)
+zoom = Vector2(0.395, 0.395)
+
+[node name="bucket" parent="." instance=ExtResource("2_rtypk")]
+position = Vector2(-1237, 625)
+
+[node name="range" type="Node2D" parent="."]
+visible = false
+
+[node name="circle1" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-1054, -110)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle2" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-884, 256)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle3" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-822, -27)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle4" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-723, -335)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle5" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-440, -89)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle6" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-150, -236)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle7" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(199, -98)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle8" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(369, -351)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle9" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(558, -22)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle10" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(804, 149)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle11" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(780, -169)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle12" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(577, -399)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle13" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(66, -391)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle14" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-386, -344)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle15" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-589, -397)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle16" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-975, -372)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle17" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-207, 125)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle18" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-100, -43)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle19" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(356, -550)
+scale = Vector2(0.7, 0.7)

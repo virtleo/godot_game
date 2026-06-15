@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://ckaveqoc4stk3"]
+
+[ext_resource type="Script" uid="uid://cyu768e2o4h86" path="res://Scripts/item_take/game_place_zone.gd" id="1_pi8y5"]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_pi8y5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dm1nn1ixur63m"]
+
+[ext_resource type="Script" uid="uid://c0layw2ajt5qr" path="res://Scripts/talkable.gd" id="1_uvayn"]
+
+[node name="talk" type="Area2D"]
+script = ExtResource("1_uvayn")

@@ -1,0 +1,236 @@
+[gd_scene load_steps=28 format=3 uid="uid://dgrebhdho4fjd"]
+
+[ext_resource type="Script" uid="uid://b4ebgvaf82gi3" path="res://Scripts/select_leaves_4.gd" id="1_3kht6"]
+[ext_resource type="PackedScene" uid="uid://boo0qi0d3wbvq" path="res://scenes/bad_leaf2.tscn" id="2_ht5sx"]
+[ext_resource type="PackedScene" uid="uid://5xhkp66q6tqk" path="res://scenes/well_leaf.tscn" id="3_cwd2j"]
+[ext_resource type="Texture2D" uid="uid://d3aabx4j1ypht" path="res://AssetBundle/Sprites/tiaoxuansangyebeijing.png" id="4_hyrt1"]
+[ext_resource type="Texture2D" uid="uid://cxi6skla2ntyb" path="res://AssetBundle/Sprites/quyukuang.png" id="5_5lnju"]
+[ext_resource type="PackedScene" uid="uid://887jv6ju84bg" path="res://scenes/well_leaves_area.tscn" id="6_jofsa"]
+[ext_resource type="PackedScene" uid="uid://vrggll41otuu" path="res://scenes/bad_leaves_area.tscn" id="7_yxon3"]
+[ext_resource type="AudioStream" uid="uid://c2el7u50mmji5" path="res://AssetBundle/Audio/House In a Forest Loop.ogg" id="8_dmu6g"]
+[ext_resource type="PackedScene" uid="uid://c6mhxoeujdi8w" path="res://scene/inventoryui.tscn" id="9_s5501"]
+[ext_resource type="PackedScene" uid="uid://doieruyx0boiq" path="res://scene/tip_task/dialoue_ui.tscn" id="10_7wbjc"]
+[ext_resource type="PackedScene" uid="uid://pq6lonep1iu2" path="res://scene/tip_task/tip.tscn" id="11_pvn07"]
+[ext_resource type="PackedScene" uid="uid://b5iguvqnyhmo5" path="res://scene/before_tip_talk.tscn" id="13_5wrny"]
+[ext_resource type="Script" uid="uid://dk13n1o2pxegf" path="res://Scripts/dialog/dialogue_group.gd" id="14_jnwso"]
+[ext_resource type="Script" uid="uid://bo8hki4ei0gpf" path="res://Scripts/dialog/dialogue.gd" id="15_8cbkw"]
+[ext_resource type="Script" uid="uid://ceejef7rd7dbn" path="res://Scripts/part2/fang_sangye_4.gd" id="17_ihe1u"]
+[ext_resource type="Texture2D" uid="uid://cw7ocsgk3agq6" path="res://asset/sprites/songyinxing.png" id="17_ugvkg"]
+[ext_resource type="PackedScene" uid="uid://chjpm2efqbjdx" path="res://scene/button.tscn" id="18_tkare"]
+[ext_resource type="Texture2D" uid="uid://dna1r3qubqlmo" path="res://asset/sprites/muxiaojiang_wunai.png" id="19_w2urf"]
+[ext_resource type="Resource" uid="uid://bt1dw7wrq6rkq" path="res://tres/part_4_tip.tres" id="21_23dqo"]
+[ext_resource type="PackedScene" uid="uid://c8egny0ic0j4r" path="res://scene/none_scene_talkable.tscn" id="21_xw42y"]
+[ext_resource type="Script" uid="uid://chp4p6em5nj7q" path="res://Scripts/none_scene_talkable_chushi.gd" id="22_rt1rk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oknoa"]
+atlas = ExtResource("5_5lnju")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bd3kq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oknoa")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h43lw"]
+size = Vector2(882, 1027)
+
+[sub_resource type="Resource" id="Resource_l6upl"]
+script = ExtResource("15_8cbkw")
+name = "宋应星"
+content = "继选桑，又须其步也。"
+avatar = ExtResource("17_ugvkg")
+
+[sub_resource type="Resource" id="Resource_wsb78"]
+script = ExtResource("15_8cbkw")
+name = "木小匠"
+content = "好熟悉的感觉"
+avatar = ExtResource("19_w2urf")
+
+[sub_resource type="Resource" id="Resource_ww33k"]
+script = ExtResource("14_jnwso")
+dialogue_list = Array[ExtResource("15_8cbkw")]([SubResource("Resource_l6upl"), SubResource("Resource_wsb78")])
+
+[node name="Node2D" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_3kht6")
+bad_leaf = ExtResource("2_ht5sx")
+well_leaf = ExtResource("3_cwd2j")
+item_data = {
+"name": "4_well_sangye",
+"placeable": true,
+"texture": "res://asset/sprites/part_2/sangye_item.png"
+}
+
+[node name="background" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1515.0
+offset_top = -846.0
+offset_right = -203.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("4_hyrt1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-682.5, -9.49997)
+scale = Vector2(25.34, 27.1)
+sprite_frames = SubResource("SpriteFrames_bd3kq")
+
+[node name="good_area" parent="." instance=ExtResource("6_jofsa")]
+position = Vector2(133, 19)
+
+[node name="bad_area" parent="." instance=ExtResource("7_yxon3")]
+position = Vector2(64, 64)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(3, 0)
+zoom = Vector2(0.385, 0.385)
+
+[node name="bad" type="Label" parent="."]
+visible = false
+z_index = 2
+offset_left = 143.0
+offset_top = 97.0
+offset_right = 1143.0
+offset_bottom = 646.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "bad
+
+"
+
+[node name="well" type="Label" parent="."]
+visible = false
+z_index = 2
+offset_left = 171.0
+offset_top = -689.0
+offset_right = 1171.0
+offset_bottom = -140.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 200
+text = "well
+"
+
+[node name="backgound_music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_dmu6g")
+
+[node name="start_timer" type="Timer" parent="."]
+wait_time = 25.0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -1131.0
+offset_top = -520.0
+offset_right = -227.0
+offset_bottom = 506.0
+color = Color(1, 1, 1, 0.3)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-680, -9.5)
+shape = SubResource("RectangleShape2D_h43lw")
+
+[node name="Camera2D2" type="Camera2D" parent="."]
+zoom = Vector2(0.63, 0.63)
+
+[node name="inventoryui" parent="." instance=ExtResource("9_s5501")]
+offset = Vector2(-27.15, -384.93)
+scale = Vector2(1.63, 1.63)
+transform = Transform2D(1.63, 0, 0, 1.63, -27.15, -384.93)
+follow_viewport_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(-3032.1, 0)
+scale = Vector2(2.095, 2.095)
+transform = Transform2D(2.095, 0, 0, 2.095, -3032.1, 0)
+follow_viewport_enabled = true
+
+[node name="dialoue_ui" parent="CanvasLayer" instance=ExtResource("10_7wbjc")]
+offset_left = 888.184
+offset_top = -277.941
+offset_right = 888.184
+offset_bottom = -277.941
+
+[node name="before_tip_talk" parent="." instance=ExtResource("13_5wrny")]
+position = Vector2(-458, 85)
+dialog_groups = Array[ExtResource("14_jnwso")]([null, null, null, null, null, null, null, null, null])
+talk_name = "before_talk_2"
+
+[node name="Button" parent="." instance=ExtResource("18_tkare")]
+offset_left = -1488.0
+offset_top = -822.0
+offset_right = -1448.0
+offset_bottom = -791.0
+scale = Vector2(4.38, 4.38)
+path = "res://scene/main_game/part_4/part_4.tscn"
+entry_point = "zhuozi_location"
+
+[node name="fang_sangye" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1175.0
+offset_top = -530.0
+offset_right = -1135.0
+offset_bottom = -489.0
+scale = Vector2(25.225, 25.225)
+script = ExtResource("17_ihe1u")
+accepted_type = "4_sangye"
+self_name = "4_fang_sangye_place"
+
+[node name="bk_talk" parent="." groups=["talk_item"] instance=ExtResource("21_xw42y")]
+script = ExtResource("22_rt1rk")
+dialog_groups = Array[ExtResource("14_jnwso")]([SubResource("Resource_ww33k")])
+talk_name = "background4.3"
+
+[node name="Timer" type="Timer" parent="bk_talk"]
+wait_time = 0.1
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+scale = Vector2(2.43, 2.43)
+transform = Transform2D(2.43, 0, 0, 2.43, 0, 0)
+follow_viewport_enabled = true
+
+[node name="Control" parent="CanvasLayer2" instance=ExtResource("11_pvn07")]
+offset_left = -307.407
+offset_top = -330.041
+offset_right = -307.407
+offset_bottom = -330.041
+mouse_filter = 2
+tip_text = ExtResource("21_23dqo")
+tip_name = "part_4"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(0.635294, 1, 0.419608, 0.792157)
+offset_left = 373.0
+offset_top = -535.0
+offset_right = 973.0
+offset_bottom = 11.0
+theme_override_font_sizes/font_size = 200
+text = "好桑叶"
+
+[node name="Label2" type="Label" parent="Label"]
+modulate = Color(0.635294, 1, 0.419608, 0.792157)
+layout_mode = 0
+offset_left = -32.0
+offset_top = 772.0
+offset_right = 568.0
+offset_bottom = 1318.0
+theme_override_font_sizes/font_size = 200
+text = "坏桑叶"
+
+[connection signal="timeout" from="start_timer" to="." method="_on_start_timer_timeout"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="after_put_leaf" from="fang_sangye" to="." method="_on_fang_sangye_after_put_leaf"]
+[connection signal="talk_before_next_tip" from="CanvasLayer2/Control" to="." method="_on_control_talk_before_next_tip"]

@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://nmjtrnqhfq0p"]
+
+[ext_resource type="Script" path="res://gd/main.gd" id="1_c86ll"]
+[ext_resource type="PackedScene" uid="uid://doieruyx0boiq" path="res://scene/dialoue_ui.tscn" id="3_mxux4"]
+[ext_resource type="PackedScene" uid="uid://pq6lonep1iu2" path="res://scene/tip.tscn" id="3_u7uf5"]
+[ext_resource type="Resource" uid="uid://brlhmbw1brd5b" path="res://res/d1.tres" id="4_lhnb2"]
+[ext_resource type="Resource" uid="uid://cx7bw5h1cp75" path="res://res/d2.tres" id="5_7uiyc"]
+
+[node name="Node" type="Node" node_paths=PackedStringArray("tip", "dia")]
+script = ExtResource("1_c86ll")
+tip = NodePath("tip")
+dia = NodePath("dialoue_ui")
+
+[node name="tip" parent="." instance=ExtResource("3_u7uf5")]
+
+[node name="Button" type="Button" parent="."]
+offset_left = 439.0
+offset_top = 203.0
+offset_right = 575.0
+offset_bottom = 304.0
+text = "按下到下一个任务"
+
+[node name="dialoue_ui" parent="." instance=ExtResource("3_mxux4")]
+all_dialogue = Array[Resource("res://gd/dialogue_group.gd")]([ExtResource("4_lhnb2"), ExtResource("5_7uiyc")])
+
+[node name="Button2" type="Button" parent="."]
+offset_left = 650.177
+offset_top = 208.0
+offset_right = 850.177
+offset_bottom = 297.0
+text = "假设这是一个可互动的物体"
+
+[connection signal="end_tip" from="tip" to="." method="_on_tip_end_tip"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

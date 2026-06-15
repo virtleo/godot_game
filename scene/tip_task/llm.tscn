@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c7uthi2fc3sis"]
+
+[sub_resource type="Resource" id="Resource_cjwcr"]
+metadata/__load_path__ = "res://gd/re.gd"
+
+[node name="llm" type="Node"]
+script = SubResource("Resource_cjwcr")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]

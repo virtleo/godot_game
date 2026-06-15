@@ -1,0 +1,218 @@
+[gd_scene load_steps=16 format=3 uid="uid://dwipnku84qxmb"]
+
+[ext_resource type="Script" uid="uid://csdcfcdecm637" path="res://preface/script/SpinBook.gd" id="1_w54cp"]
+[ext_resource type="Texture2D" uid="uid://duqwqrcpbb2lw" path="res://preface/assets/open_book.png" id="2_3nea2"]
+[ext_resource type="Script" uid="uid://bt8pevlroo0fu" path="res://preface/script/SpinBook_camera.gd" id="3_so4nm"]
+[ext_resource type="AudioStream" uid="uid://dgd4skxkyr4co" path="res://preface/assets/打字音效.wav" id="4_rjch7"]
+[ext_resource type="FontFile" uid="uid://2j8p1walwr3v" path="res://preface/assets/俐方体11号（Cubic11）.ttf" id="5_iswyv"]
+[ext_resource type="AudioStream" uid="uid://d1ghe6blh7rxw" path="res://preface/assets/漩涡.WAV" id="6_t7bbt"]
+
+[sub_resource type="Animation" id="Animation_ar2f3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vwq51"]
+resource_name = "new_animation"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2.96667, 4.96667),
+"transitions": PackedFloat32Array(1, 3.36358),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.0687983, 0.0687983, 0.0687983, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_54ax5"]
+_data = {
+&"RESET": SubResource("Animation_ar2f3"),
+&"new_animation": SubResource("Animation_vwq51")
+}
+
+[sub_resource type="Animation" id="Animation_a3drf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:zoom")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_7gldn"]
+resource_name = "move"
+length = 5.032
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:zoom")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.03333),
+"transitions": PackedFloat32Array(1.03527, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(5, 5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.03333, 5),
+"transitions": PackedFloat32Array(1, 1, 3.24901),
+"update": 0,
+"values": [0.0, 18.8496, 75.3982]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8vrtg"]
+_data = {
+&"RESET": SubResource("Animation_a3drf"),
+&"move": SubResource("Animation_7gldn")
+}
+
+[sub_resource type="Animation" id="Animation_3nea2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w54cp"]
+resource_name = "fade_out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_so4nm"]
+_data = {
+&"RESET": SubResource("Animation_3nea2"),
+&"fade_out": SubResource("Animation_w54cp")
+}
+
+[node name="SpinBook" type="Node2D"]
+script = ExtResource("1_w54cp")
+
+[node name="转场遮罩2" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -171.0
+offset_top = -222.0
+offset_right = 1352.0
+offset_bottom = 935.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Book" type="Sprite2D" parent="."]
+position = Vector2(580, 300)
+scale = Vector2(0.935213, 0.900815)
+texture = ExtResource("2_3nea2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Book"]
+libraries = {
+&"": SubResource("AnimationLibrary_54ax5")
+}
+
+[node name="Camera" type="Camera2D" parent="."]
+top_level = true
+position = Vector2(580, 300)
+scale = Vector2(1.5, 1)
+ignore_rotation = false
+limit_smoothed = true
+script = ExtResource("3_so4nm")
+
+[node name="CameraAnimation" type="AnimationPlayer" parent="Camera"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_8vrtg")
+}
+
+[node name="音效" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_rjch7")
+
+[node name="结尾文字" type="Label" parent="."]
+offset_left = 502.0
+offset_top = 276.0
+offset_right = 658.0
+offset_bottom = 318.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_iswyv")
+theme_override_font_sizes/font_size = 36
+text = "天工开物"
+
+[node name="漩涡" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_t7bbt")
+volume_db = -15.0
+
+[node name="转场遮罩" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -15.0
+offset_right = 1261.0
+offset_bottom = 750.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="转场动画" type="AnimationPlayer" parent="转场遮罩"]
+libraries = {
+&"": SubResource("AnimationLibrary_so4nm")
+}
+speed_scale = 0.107

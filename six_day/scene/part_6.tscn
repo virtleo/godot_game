@@ -1,0 +1,308 @@
+[gd_scene load_steps=47 format=3 uid="uid://ce54lx37rdwmj"]
+
+[ext_resource type="PackedScene" uid="uid://c1pbh5d4x5p8n" path="res://scene/player.tscn" id="1_3ovwx"]
+[ext_resource type="Script" uid="uid://pfql7drrqmv6" path="res://six_day/scripts/part_6.gd" id="1_5snq0"]
+[ext_resource type="Script" uid="uid://dkk02tj8dyb7k" path="res://Scripts/player.gd" id="2_wsp47"]
+[ext_resource type="Texture2D" uid="uid://248gq3ykok4b" path="res://asset/sprites/final_background.png" id="3_yfu7l"]
+[ext_resource type="PackedScene" uid="uid://dvjkfojajgj6j" path="res://scene/entry_point.tscn" id="4_5snq0"]
+[ext_resource type="PackedScene" uid="uid://c6mhxoeujdi8w" path="res://scene/inventoryui.tscn" id="5_0p2e3"]
+[ext_resource type="PackedScene" uid="uid://doieruyx0boiq" path="res://scene/tip_task/dialoue_ui.tscn" id="6_fybce"]
+[ext_resource type="PackedScene" uid="uid://pq6lonep1iu2" path="res://scene/tip_task/tip.tscn" id="7_refd8"]
+[ext_resource type="Resource" uid="uid://7rckgx73iirx" path="res://six_day/tres/tip_6.tres" id="9_5snq0"]
+[ext_resource type="PackedScene" uid="uid://c8egny0ic0j4r" path="res://scene/none_scene_talkable.tscn" id="9_quhq7"]
+[ext_resource type="Script" uid="uid://chp4p6em5nj7q" path="res://Scripts/none_scene_talkable_chushi.gd" id="10_jqi61"]
+[ext_resource type="Script" uid="uid://dk13n1o2pxegf" path="res://Scripts/dialog/dialogue_group.gd" id="11_eqiho"]
+[ext_resource type="Script" uid="uid://bo8hki4ei0gpf" path="res://Scripts/dialog/dialogue.gd" id="12_xs8q3"]
+[ext_resource type="Texture2D" uid="uid://bxxmgfssrq2yk" path="res://five_day/assets/muxiaojiang_yihuo.png" id="14_0p2e3"]
+[ext_resource type="Texture2D" uid="uid://cw7ocsgk3agq6" path="res://asset/sprites/songyinxing.png" id="14_uhg4d"]
+[ext_resource type="PackedScene" uid="uid://b5iguvqnyhmo5" path="res://scene/before_tip_talk.tscn" id="15_64rnl"]
+[ext_resource type="Texture2D" uid="uid://cjct558mgkdvv" path="res://five_day/assets/muxiaojiang_gaoxin.png" id="16_fybce"]
+[ext_resource type="FontFile" uid="uid://b57648n77b6yb" path="res://asset/fonts/Uranus_Pixel_11Px(1).ttf" id="16_wtkj7"]
+[ext_resource type="Texture2D" uid="uid://j6dgpp5lh54s" path="res://asset/sprites/part_3/huopeng1.png" id="17_ywnqq"]
+[ext_resource type="Texture2D" uid="uid://cmktqtm310jb5" path="res://six_day/asset/picture/有蛹簇.png" id="18_mgo0a"]
+[ext_resource type="PackedScene" uid="uid://d32uhjabnn524" path="res://scene/interact_to_plane.tscn" id="19_fhf56"]
+[ext_resource type="Texture2D" uid="uid://857tgn3xc5yu" path="res://asset/sprites/prompt.png" id="20_yfu7l"]
+[ext_resource type="Texture2D" uid="uid://dntyovvqgnus0" path="res://asset/sprites/kuangprompt.png" id="21_5snq0"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ntlre"]
+
+[sub_resource type="Resource" id="Resource_3ovwx"]
+script = ExtResource("12_xs8q3")
+name = "木小匠"
+content = "已经三天了，什么时候蚕才能变成蚕蛹啊？"
+avatar = ExtResource("14_0p2e3")
+metadata/_custom_type_script = "uid://buk7neo0s4nr0"
+
+[sub_resource type="Resource" id="Resource_wsp47"]
+script = ExtResource("12_xs8q3")
+name = "宋应星"
+content = "现可取下蚕箔而取茧。"
+avatar = ExtResource("14_uhg4d")
+metadata/_custom_type_script = "uid://buk7neo0s4nr0"
+
+[sub_resource type="Resource" id="Resource_refd8"]
+script = ExtResource("12_xs8q3")
+name = "木小匠"
+content = "终于到这一步了！我现在就去看看簇的情况"
+avatar = ExtResource("16_fybce")
+metadata/_custom_type_script = "uid://buk7neo0s4nr0"
+
+[sub_resource type="Resource" id="Resource_yfu7l"]
+script = ExtResource("11_eqiho")
+dialogue_list = Array[ExtResource("12_xs8q3")]([SubResource("Resource_3ovwx"), SubResource("Resource_wsp47"), SubResource("Resource_refd8")])
+metadata/_custom_type_script = "uid://0sj86veu3wpa"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0p2e3"]
+size = Vector2(134.715, 196.589)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pp5xq"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgwks"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dddge"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsu70"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(150, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xyq6"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(200, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dal0f"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(250, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0hnn"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(0, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u15f2"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(50, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qylu"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(100, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpiw7"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(150, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqdc1"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(200, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0g66"]
+atlas = ExtResource("20_yfu7l")
+region = Rect2(250, 50, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fybce"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pp5xq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgwks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dddge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsu70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xyq6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dal0f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0hnn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u15f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qylu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpiw7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqdc1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0g66")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ed6d4"]
+atlas = ExtResource("21_5snq0")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phijq"]
+atlas = ExtResource("21_5snq0")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4bi3"]
+atlas = ExtResource("21_5snq0")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_refd8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ed6d4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phijq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4bi3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="part_6" type="Node2D"]
+script = ExtResource("1_5snq0")
+
+[node name="player" parent="." instance=ExtResource("1_3ovwx")]
+z_index = 5
+position = Vector2(430, 650)
+scale = Vector2(2, 2)
+collision_layer = 2
+script = ExtResource("2_wsp47")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.395, 0.395)
+
+[node name="map" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="map"]
+position = Vector2(3, 0)
+scale = Vector2(1.51, 1.51)
+texture = ExtResource("3_yfu7l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map"]
+position = Vector2(-1172, 668)
+shape = SubResource("WorldBoundaryShape2D_ntlre")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map"]
+position = Vector2(1070, 668)
+rotation = -1.5708
+shape = SubResource("WorldBoundaryShape2D_ntlre")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map"]
+position = Vector2(-1345, 105)
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_ntlre")
+
+[node name="birth_location" parent="." groups=["entry_points"] instance=ExtResource("4_5snq0")]
+position = Vector2(123, 691)
+
+[node name="inventoryui" parent="." instance=ExtResource("5_0p2e3")]
+follow_viewport_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(-1990.93, 0)
+scale = Vector2(2.17, 2.17)
+transform = Transform2D(2.17, 0, 0, 2.17, -1990.93, 0)
+follow_viewport_enabled = true
+
+[node name="dialoue_ui" parent="CanvasLayer" instance=ExtResource("6_fybce")]
+offset_left = 343.747
+offset_top = -312.903
+offset_right = 343.747
+offset_bottom = -312.903
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+scale = Vector2(2.43, 2.43)
+transform = Transform2D(2.43, 0, 0, 2.43, 0, 0)
+follow_viewport_enabled = true
+
+[node name="Control" parent="CanvasLayer2" instance=ExtResource("7_refd8")]
+offset_left = -440.741
+offset_top = -291.77
+offset_right = -440.741
+offset_bottom = -291.77
+tip_text = ExtResource("9_5snq0")
+interact_change_time = {
+1: "6_cu"
+}
+tip_name = "part_6"
+metadata/_edit_use_anchors_ = true
+
+[node name="bk_talk" parent="." groups=["talk_item"] instance=ExtResource("9_quhq7")]
+position = Vector2(0, -2)
+script = ExtResource("10_jqi61")
+dialog_groups = Array[ExtResource("11_eqiho")]([SubResource("Resource_yfu7l")])
+talk_name = "background6"
+
+[node name="Timer" type="Timer" parent="bk_talk"]
+wait_time = 0.5
+
+[node name="before_tip_talk" parent="." instance=ExtResource("15_64rnl")]
+position = Vector2(-458, 85)
+dialog_groups = Array[ExtResource("11_eqiho")]([null, null, null, null])
+
+[node name="Label" type="Label" parent="."]
+offset_left = -1395.0
+offset_top = -716.0
+offset_right = -1092.0
+offset_bottom = -614.0
+theme_override_fonts/font = ExtResource("16_wtkj7")
+theme_override_font_sizes/font_size = 101
+text = "第二十三天"
+metadata/_edit_use_anchors_ = true
+
+[node name="fire_peng_yuan" type="Node2D" parent="."]
+position = Vector2(786, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="fire_peng_yuan"]
+texture = ExtResource("17_ywnqq")
+
+[node name="6_cu" type="Node2D" parent="."]
+position = Vector2(-0.12, 0)
+scale = Vector2(0.525, 0.525)
+
+[node name="Sprite2D" type="Sprite2D" parent="6_cu"]
+position = Vector2(74.5144, -343.333)
+scale = Vector2(1.05754, 1.04497)
+texture = ExtResource("18_mgo0a")
+
+[node name="Area2D" parent="6_cu" instance=ExtResource("19_fhf56")]
+path = "uid://cydjhn5wsj0g7"
+interact_name = "6_cu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="6_cu/Area2D"]
+position = Vector2(119.805, -411.429)
+scale = Vector2(8.76, 3.92)
+shape = SubResource("RectangleShape2D_0p2e3")
+
+[node name="interactPrompt" type="AnimatedSprite2D" parent="6_cu/Area2D"]
+visible = false
+position = Vector2(110.705, -939.048)
+scale = Vector2(7.17, 7.17)
+sprite_frames = SubResource("SpriteFrames_fybce")
+autoplay = "default"
+
+[node name="kuangprompt" type="AnimatedSprite2D" parent="6_cu/Area2D"]
+visible = false
+position = Vector2(137.371, -388.571)
+scale = Vector2(28.47, 21.608)
+sprite_frames = SubResource("SpriteFrames_refd8")
+autoplay = "default"
+frame_progress = 0.08845

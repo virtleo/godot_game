@@ -1,0 +1,60 @@
+[gd_scene load_steps=14 format=3 uid="uid://do1ciegam5c1l"]
+
+[ext_resource type="PackedScene" uid="uid://pq6lonep1iu2" path="res://scene/tip_task/tip.tscn" id="1_d2u2o"]
+[ext_resource type="PackedScene" uid="uid://doieruyx0boiq" path="res://scene/tip_task/dialoue_ui.tscn" id="2_0fc8l"]
+[ext_resource type="Script" uid="uid://c0ykpboirn80f" path="res://Scripts/tip_task/Tips.gd" id="2_11mtn"]
+[ext_resource type="Script" uid="uid://dk13n1o2pxegf" path="res://Scripts/dialog/dialogue_group.gd" id="4_gfxtj"]
+[ext_resource type="Script" uid="uid://bo8hki4ei0gpf" path="res://Scripts/dialog/dialogue.gd" id="5_o8odk"]
+[ext_resource type="Texture2D" uid="uid://tgnsinb3ftdl" path="res://asset/sprites/Penny_05.png" id="6_6pcg5"]
+
+[sub_resource type="Resource" id="Resource_jbdae"]
+script = ExtResource("2_11mtn")
+content = Array[String](["1 tip", "2 tip"])
+
+[sub_resource type="Resource" id="Resource_hlla6"]
+script = ExtResource("5_o8odk")
+name = "1111"
+content = "111"
+avatar = ExtResource("6_6pcg5")
+
+[sub_resource type="Resource" id="Resource_ba7nx"]
+script = ExtResource("5_o8odk")
+name = "2222"
+content = "22222"
+avatar = ExtResource("6_6pcg5")
+
+[sub_resource type="Resource" id="Resource_cea0b"]
+script = ExtResource("4_gfxtj")
+dialogue_list = Array[ExtResource("5_o8odk")]([SubResource("Resource_hlla6"), SubResource("Resource_ba7nx")])
+
+[sub_resource type="Resource" id="Resource_rhv2s"]
+script = ExtResource("5_o8odk")
+name = "2222"
+content = "2222"
+avatar = ExtResource("6_6pcg5")
+
+[sub_resource type="Resource" id="Resource_84hiy"]
+script = ExtResource("5_o8odk")
+name = "2222222"
+content = "22222222222222222222222"
+avatar = ExtResource("6_6pcg5")
+
+[sub_resource type="Resource" id="Resource_xd3rx"]
+script = ExtResource("4_gfxtj")
+dialogue_list = Array[ExtResource("5_o8odk")]([SubResource("Resource_rhv2s"), SubResource("Resource_84hiy")])
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="tip" parent="." instance=ExtResource("1_d2u2o")]
+layout_mode = 1
+tip_text = SubResource("Resource_jbdae")
+
+[node name="dialoue_ui" parent="." instance=ExtResource("2_0fc8l")]
+layout_mode = 1
+all_dialogue = Array[ExtResource("4_gfxtj")]([SubResource("Resource_cea0b"), SubResource("Resource_xd3rx")])

@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmtifp0303kxc"]
+
+[ext_resource type="Texture2D" uid="uid://l73555m8lhcf" path="res://AssetBundle/Sprites/桑匾.png" id="1_ccfdg"]
+[ext_resource type="Script" uid="uid://dcpiqe7xodk7b" path="res://scripts/basket.gd" id="1_idgsc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_idgsc"]
+radius = 687.012
+
+[node name="basket" type="Area2D"]
+collision_layer = 3
+script = ExtResource("1_idgsc")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -806.0
+offset_top = -814.0
+offset_right = 831.0
+offset_bottom = 823.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ccfdg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, -6)
+shape = SubResource("CircleShape2D_idgsc")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

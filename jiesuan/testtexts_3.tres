@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Texts" load_steps=2 format=3 uid="uid://bwqd3p8sr3kvg"]
+
+[ext_resource type="Script" uid="uid://dmtugfkfosgwa" path="res://jiesuan/texts.gd" id="1_wr35w"]
+
+[resource]
+script = ExtResource("1_wr35w")
+content = Array[String](["凡蚕畏香复畏臭。若焚骨灰、淘毛圊
+者顺风吹来，多致触死。隔壁煎鲍鱼
+宿脂亦或触死。灶烧煤炭，炉爇沉、
+檀亦触死。
+", "懒妇便器摇动气侵，亦有损伤。若风
+则偏忌西南，西南风太劲则有合箔皆
+僵者。凡臭气触来，急烧残桑叶烟以
+抵之。", "凡蚕卵中受病，已详前款。出后湿热
+积压，防忌在人。初眠腾时用漆盒者
+不可盖掩逼出气水。凡蚕将病，则脑
+上放光，通身黄色，头渐大而尾渐小
+并及眠之时，游定不眠，食叶又不多
+者皆病作也。
+", "急择而去之，勿使败群。
+凡蚕强美者必眠叶面，压
+在下者或力弱或性惰，作
+茧亦薄。其作茧不知收法
+妄吐丝成阔窝者，乃蠢蚕
+非懒蚕也。"])

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Texts" load_steps=2 format=3 uid="uid://disnwng7wkybd"]
+
+[ext_resource type="Script" uid="uid://dmtugfkfosgwa" path="res://jiesuan/texts.gd" id="1_4u3vx"]
+
+[resource]
+script = ExtResource("1_4u3vx")
+content = Array[String](["凡蛹变蚕蛾，旬日破茧而出，雌雄均等
+雌者伏而不动，雄者两翅飞扑，遇雌即
+交一日、半日方解。解脱之后
+雄者中枯而死，雌者即时生卵
+
+", "承藉卵生者，或纸或布，随方所用。
+嘉湖用桑皮厚纸，来年尚可再用。
+一蛾计生卵二百余粒，粘于纸上
+粒粒匀铺，天然无一堆积。
+蚕主收贮，以待来年。", "凡蚕用浴法每蚕纸一张，用盐仓出
+卤水二升掺水浸于盂内，纸浮其面
+石灰仿此。逢腊月十二即浸浴，至
+二十四日，从此珍重箱匣中，直待
+清明抱产。
+", "其天露浴者，时日相同。珍重、待时
+如前法。盖低种经浴，则自死不出，
+不费叶故，且得丝亦多也。
+晚种不用浴。"])
+metadata/_custom_type_script = "uid://dmtugfkfosgwa"

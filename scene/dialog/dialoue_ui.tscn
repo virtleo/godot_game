@@ -1,0 +1,64 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckfg4k6gbg8jn"]
+
+[ext_resource type="Texture2D" uid="uid://tgnsinb3ftdl" path="res://asset/sprites/Penny_05.png" id="3_gtljb"]
+[ext_resource type="FontFile" uid="uid://ca7b7sl7w7yte" path="res://asset/fonts/WenQuanYi Bitmap Song 12px.ttf" id="4_uhi1r"]
+
+[node name="dialoue_ui" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -197.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+texture = ExtResource("3_gtljb")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Panel" type="Panel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="name" type="Label" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_uhi1r")
+theme_override_font_sizes/font_size = 36
+text = "AA"
+
+[node name="content" type="Label" parent="HBoxContainer/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_uhi1r")
+theme_override_font_sizes/font_size = 18
+text = "AAAA"
+autowrap_mode = 3
+
+[connection signal="gui_input" from="HBoxContainer/Panel" to="." method="_on_click"]

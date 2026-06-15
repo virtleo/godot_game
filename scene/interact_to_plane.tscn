@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d32uhjabnn524"]
+
+[ext_resource type="Script" uid="uid://cqoqivamn31tq" path="res://Scripts/interact_teleport2.gd" id="1_rlgfk"]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_rlgfk")

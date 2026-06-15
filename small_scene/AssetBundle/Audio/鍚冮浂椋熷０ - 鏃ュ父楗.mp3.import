@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://drdhndhruuixd"
+path="res://.godot/imported/吃零食声 - 日常饮食.mp3-baf2d772717361693d653c12ba6afcd6.mp3str"
+
+[deps]
+
+source_file="res://AssetBundle/Audio/吃零食声 - 日常饮食.mp3"
+dest_files=["res://.godot/imported/吃零食声 - 日常饮食.mp3-baf2d772717361693d653c12ba6afcd6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

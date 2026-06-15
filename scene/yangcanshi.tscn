@@ -1,0 +1,277 @@
+[gd_scene load_steps=33 format=3 uid="uid://tdkaogc8qsj"]
+
+[ext_resource type="Texture2D" uid="uid://eqt3f6kmt0tk" path="res://asset/sprites/yangcanshi.png" id="1_6inhg"]
+[ext_resource type="Script" uid="uid://dblisa0vj16bq" path="res://Scripts/my_world.gd" id="1_75vt3"]
+[ext_resource type="PackedScene" uid="uid://c1pbh5d4x5p8n" path="res://scene/player.tscn" id="2_2cg88"]
+[ext_resource type="Script" uid="uid://dkk02tj8dyb7k" path="res://Scripts/player.gd" id="3_fovmx"]
+[ext_resource type="Script" uid="uid://bourab655i851" path="res://Scripts/map.gd" id="3_oapra"]
+[ext_resource type="Texture2D" uid="uid://tgnsinb3ftdl" path="res://asset/sprites/Penny_05.png" id="6_kxfwb"]
+[ext_resource type="PackedScene" uid="uid://dvjkfojajgj6j" path="res://scene/entry_point.tscn" id="7_l0flt"]
+[ext_resource type="PackedScene" uid="uid://c7unay4770tla" path="res://scene/gameitem.tscn" id="9_4jqvm"]
+[ext_resource type="PackedScene" uid="uid://c6mhxoeujdi8w" path="res://scene/inventoryui.tscn" id="10_bnoqx"]
+[ext_resource type="PackedScene" uid="uid://d32uhjabnn524" path="res://scene/interact_to_plane.tscn" id="11_php3v"]
+[ext_resource type="PackedScene" uid="uid://dm1nn1ixur63m" path="res://scene/talkable.tscn" id="12_bg6ai"]
+[ext_resource type="Texture2D" uid="uid://4lvyajji50fb" path="res://asset/sprites/fruit.png" id="12_yuhph"]
+[ext_resource type="Script" uid="uid://dk13n1o2pxegf" path="res://Scripts/dialog/dialogue_group.gd" id="13_4px6i"]
+[ext_resource type="Texture2D" uid="uid://dku144g3aamgq" path="res://asset/sprites/gdb-keyboard-2.png" id="13_ac31r"]
+[ext_resource type="PackedScene" uid="uid://doieruyx0boiq" path="res://scene/tip_task/dialoue_ui.tscn" id="13_fnrk0"]
+[ext_resource type="PackedScene" uid="uid://pq6lonep1iu2" path="res://scene/tip_task/tip.tscn" id="14_x0hf5"]
+[ext_resource type="Script" uid="uid://bo8hki4ei0gpf" path="res://Scripts/dialog/dialogue.gd" id="14_y4f74"]
+[ext_resource type="Texture2D" uid="uid://bo7720n8dx0yr" path="res://asset/sprites/lamp.png" id="15_uy6um"]
+[ext_resource type="PackedScene" uid="uid://ckaveqoc4stk3" path="res://scene/game_place_zone.tscn" id="19_f8bed"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xvsrt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1es6x"]
+size = Vector2(75, 141)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrvp3"]
+size = Vector2(74.9722, 139.043)
+
+[sub_resource type="Resource" id="Resource_gf68j"]
+script = ExtResource("14_y4f74")
+name = "1111"
+content = "111111111111111111"
+avatar = ExtResource("6_kxfwb")
+
+[sub_resource type="Resource" id="Resource_hyu6e"]
+script = ExtResource("14_y4f74")
+name = "1111111111111"
+content = "11111111111111111111111111"
+avatar = ExtResource("6_kxfwb")
+
+[sub_resource type="Resource" id="Resource_wkmq4"]
+script = ExtResource("13_4px6i")
+dialogue_list = Array[ExtResource("14_y4f74")]([SubResource("Resource_gf68j"), SubResource("Resource_hyu6e")])
+
+[sub_resource type="Resource" id="Resource_oh150"]
+script = ExtResource("14_y4f74")
+name = "2222"
+content = "12222222222"
+avatar = ExtResource("15_uy6um")
+
+[sub_resource type="Resource" id="Resource_k7y7d"]
+script = ExtResource("13_4px6i")
+dialogue_list = Array[ExtResource("14_y4f74")]([SubResource("Resource_oh150")])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8hj8l"]
+size = Vector2(11.4943, 13.3142)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlcn5"]
+size = Vector2(152, 409.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gok06"]
+atlas = ExtResource("15_uy6um")
+region = Rect2(0, 0, 23, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_as3y8"]
+atlas = ExtResource("15_uy6um")
+region = Rect2(0, 0, 23, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1qnl3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gok06")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_as3y8")
+}],
+"loop": true,
+"name": &"2",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_75vt3")
+
+[node name="player" parent="." instance=ExtResource("2_2cg88")]
+z_index = 5
+position = Vector2(-26, 650)
+scale = Vector2(2, 2)
+collision_layer = 2
+script = ExtResource("3_fovmx")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.395, 0.395)
+
+[node name="map" type="StaticBody2D" parent="."]
+script = ExtResource("3_oapra")
+
+[node name="Sprite2D" type="Sprite2D" parent="map"]
+position = Vector2(3, 0)
+texture = ExtResource("1_6inhg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map"]
+position = Vector2(-1172, 668)
+shape = SubResource("WorldBoundaryShape2D_xvsrt")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map"]
+position = Vector2(1070, 668)
+rotation = -1.5708
+shape = SubResource("WorldBoundaryShape2D_xvsrt")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map"]
+position = Vector2(-1345, 105)
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_xvsrt")
+
+[node name="birth_location" parent="." instance=ExtResource("7_l0flt")]
+position = Vector2(-411, 691)
+
+[node name="inventoryui" parent="." instance=ExtResource("10_bnoqx")]
+follow_viewport_enabled = true
+
+[node name="penny" type="Node2D" parent="."]
+position = Vector2(-1161, 243)
+scale = Vector2(4.495, 4.495)
+
+[node name="Sprite2D" type="Sprite2D" parent="penny"]
+texture = ExtResource("6_kxfwb")
+
+[node name="penny_interact" parent="penny" instance=ExtResource("11_php3v")]
+path = "res://scene/planescene.tscn"
+interact_name = "penny"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="penny/penny_interact"]
+position = Vector2(3.495, 20.5)
+shape = SubResource("RectangleShape2D_1es6x")
+
+[node name="penny_take" parent="penny" instance=ExtResource("9_4jqvm")]
+item_data = {
+"name": "penny",
+"placeable": true,
+"texture": "res://asset/sprites/Penny_05.png"
+}
+
+[node name="PickupPrompt" type="Sprite2D" parent="penny/penny_take"]
+visible = false
+position = Vector2(2.70355, -71.1738)
+scale = Vector2(8.47182, 4.53623)
+texture = ExtResource("13_ac31r")
+region_enabled = true
+region_rect = Rect2(533, 339, 6, 7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="penny/penny_take"]
+position = Vector2(3.09121, 20.2314)
+shape = SubResource("RectangleShape2D_wrvp3")
+
+[node name="talk" parent="penny" instance=ExtResource("12_bg6ai")]
+collision_mask = 3
+dialog_groups = Array[ExtResource("13_4px6i")]([SubResource("Resource_wkmq4"), SubResource("Resource_k7y7d")])
+talk_name = "penny"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="penny/talk"]
+position = Vector2(3.495, 20.5)
+shape = SubResource("RectangleShape2D_1es6x")
+
+[node name="Sprite2D" type="Sprite2D" parent="penny/talk"]
+position = Vector2(0, -61.4016)
+texture = ExtResource("13_ac31r")
+region_enabled = true
+region_rect = Rect2(244, 177, 24, 15)
+
+[node name="pear" type="Node2D" parent="."]
+position = Vector2(460, 574)
+scale = Vector2(10.44, 10.44)
+
+[node name="pear" parent="pear" instance=ExtResource("9_4jqvm")]
+rotation = 0.095056
+
+[node name="PickupPrompt" type="Sprite2D" parent="pear/pear"]
+visible = false
+position = Vector2(0, -13)
+texture = ExtResource("13_ac31r")
+region_enabled = true
+region_rect = Rect2(533, 339, 6, 7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pear/pear"]
+position = Vector2(0.383137, 0.0478935)
+shape = SubResource("RectangleShape2D_8hj8l")
+
+[node name="Sprite2D" type="Sprite2D" parent="pear"]
+texture = ExtResource("12_yuhph")
+region_enabled = true
+region_rect = Rect2(3, 3, 10, 12)
+
+[node name="pear2" type="Node2D" parent="."]
+position = Vector2(-399, 584)
+scale = Vector2(10.44, 10.44)
+
+[node name="pear" parent="pear2" instance=ExtResource("9_4jqvm")]
+rotation = 0.095056
+
+[node name="PickupPrompt" type="Sprite2D" parent="pear2/pear"]
+visible = false
+position = Vector2(0, -13)
+texture = ExtResource("13_ac31r")
+region_enabled = true
+region_rect = Rect2(533, 339, 6, 7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pear2/pear"]
+position = Vector2(0.383137, 0.0478935)
+shape = SubResource("RectangleShape2D_8hj8l")
+
+[node name="Sprite2D" type="Sprite2D" parent="pear2"]
+texture = ExtResource("12_yuhph")
+region_enabled = true
+region_rect = Rect2(3, 3, 10, 12)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(-1990.93, 0)
+scale = Vector2(2.17, 2.17)
+transform = Transform2D(2.17, 0, 0, 2.17, -1990.93, 0)
+follow_viewport_enabled = true
+
+[node name="dialoue_ui" parent="CanvasLayer" instance=ExtResource("13_fnrk0")]
+offset_left = 343.747
+offset_top = -312.903
+offset_right = 343.747
+offset_bottom = -312.903
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+scale = Vector2(2.43, 2.43)
+transform = Transform2D(2.43, 0, 0, 2.43, 0, 0)
+follow_viewport_enabled = true
+
+[node name="Control" parent="CanvasLayer2" instance=ExtResource("14_x0hf5")]
+offset_left = -590.947
+offset_top = -309.877
+offset_right = -590.947
+offset_bottom = -309.877
+end_path = "res://scene/main_menu.tscn"
+talk_change_time = {
+1: "penny"
+}
+interact_change_time = {
+1: "penny"
+}
+tip_name = "yangcan"
+
+[node name="Area2D" parent="." instance=ExtResource("19_f8bed")]
+position = Vector2(910, 464)
+collision_mask = 3
+accepted_type = "grape"
+place_zone_name = "light"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-3, -3.25)
+shape = SubResource("RectangleShape2D_jlcn5")
+
+[node name="highlight" type="Sprite2D" parent="Area2D"]
+visible = false
+position = Vector2(0, -288)
+scale = Vector2(23.625, 23.625)
+texture = ExtResource("13_ac31r")
+region_enabled = true
+region_rect = Rect2(517, 419, 6, 6)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D"]
+scale = Vector2(6.4, 6.4)
+sprite_frames = SubResource("SpriteFrames_1qnl3")
+animation = &"1"

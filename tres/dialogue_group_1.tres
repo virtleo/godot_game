@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Dialogue_group" load_steps=3 format=3 uid="uid://de2q4io0t0nsk"]
+
+[ext_resource type="Script" uid="uid://jtdvn1a40fo3" path="res://Scripts/tip_task/dialogue.gd" id="1_v4fwr"]
+[ext_resource type="Script" uid="uid://b7eoickqv7hd8" path="res://Scripts/tip_task/dialogue_group.gd" id="2_m3bvd"]
+
+[resource]
+script = ExtResource("2_m3bvd")
+dialogue_list = Array[ExtResource("1_v4fwr")]([])

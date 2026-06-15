@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://drdhndhruuixd"
+path="res://.godot/imported/鍚冮浂椋熷０ - 鏃ュ父楗.mp3-78e0ed03adaa73cce7ac481f4aab0a42.mp3str"
+
+[deps]
+
+source_file="res://AssetBundle/Audio/鍚冮浂椋熷０ - 鏃ュ父楗.mp3"
+dest_files=["res://.godot/imported/鍚冮浂椋熷０ - 鏃ュ父楗.mp3-78e0ed03adaa73cce7ac481f4aab0a42.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

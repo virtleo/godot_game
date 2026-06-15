@@ -1,0 +1,168 @@
+[gd_scene load_steps=18 format=3 uid="uid://3bulhioc555q"]
+
+[ext_resource type="Script" uid="uid://c4c7pcbnyplr5" path="res://jiesuan/vertical.gd" id="1_i2psb"]
+[ext_resource type="Resource" uid="uid://d2q4fu76cryky" path="res://jiesuan/testtexts_2.tres" id="2_mh2dc"]
+[ext_resource type="Texture2D" uid="uid://tsqpmwshvkji" path="res://jiesuan/微信图片_20250331141604.png" id="3_m6ylg"]
+[ext_resource type="Texture2D" uid="uid://8kk6gxi2e13o" path="res://jiesuan/fanye.png" id="4_kd0oh"]
+[ext_resource type="FontFile" uid="uid://boc7xjbl7tunj" path="res://jiesuan/俐方体11号（Cubic11）.ttf" id="5_xgusd"]
+[ext_resource type="Script" uid="uid://dpg0ytyailvn7" path="res://Scripts/back_game_button.gd" id="6_uivd2"]
+[ext_resource type="AudioStream" uid="uid://ba8v8pjfmdh35" path="res://asset/sounds/flip_book.mp3" id="7_eqvpo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eppyo"]
+atlas = ExtResource("4_kd0oh")
+region = Rect2(9600, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75k21"]
+atlas = ExtResource("4_kd0oh")
+region = Rect2(7680, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qekvv"]
+atlas = ExtResource("4_kd0oh")
+region = Rect2(5760, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4n4c"]
+atlas = ExtResource("4_kd0oh")
+region = Rect2(3840, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xt1th"]
+atlas = ExtResource("4_kd0oh")
+region = Rect2(1920, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lt4tf"]
+atlas = ExtResource("4_kd0oh")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m1ja5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eppyo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75k21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qekvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4n4c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xt1th")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lt4tf")
+}],
+"loop": false,
+"name": &"1",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_0htx4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_w3gyb"]
+resource_name = "fade_out"
+length = 0.403
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qg2ro"]
+_data = {
+&"RESET": SubResource("Animation_0htx4"),
+&"fade_out": SubResource("Animation_w3gyb")
+}
+
+[node name="Control" type="Control" node_paths=PackedStringArray("label", "button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i2psb")
+texts = ExtResource("2_mh2dc")
+label = NodePath("Label")
+button = NodePath("Button")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_m6ylg")
+expand_mode = 2
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(573, 324)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_m1ja5")
+animation = &"1"
+frame = 5
+frame_progress = 1.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_qg2ro")
+}
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 48.0
+offset_right = 496.0
+offset_bottom = 642.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -2
+theme_override_fonts/font = ExtResource("5_xgusd")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 929.0
+offset_top = 451.0
+offset_right = 968.0
+offset_bottom = 555.0
+text = "下
+一
+阶
+段"
+script = ExtResource("6_uivd2")
+path = "res://scene/main_game/part_3/part_3.tscn"
+entry_point = "birth_location"
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_eqvpo")
+
+[connection signal="fin" from="." to="." method="_if_fin"]
+[connection signal="gui_input" from="TextureRect" to="." method="_on_texture_rect_gui_input"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

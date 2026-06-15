@@ -1,0 +1,376 @@
+[gd_scene load_steps=25 format=3 uid="uid://okprn2g2as33"]
+
+[ext_resource type="Script" uid="uid://bxqj6ysejyf8o" path="res://preface/script/Move_to_canshi.gd" id="1_b4wr4"]
+[ext_resource type="Texture2D" uid="uid://bjugjckexdco3" path="res://preface/assets/蚕室.png" id="2_bkgjh"]
+[ext_resource type="Script" uid="uid://ja0v6ad2t4qq" path="res://preface/script/车轮roll.gd" id="3_30450"]
+[ext_resource type="Texture2D" uid="uid://cmpql5xk7al3a" path="res://preface/assets/bejing.png" id="3_d0i5d"]
+[ext_resource type="Texture2D" uid="uid://bk5ik53lawpl4" path="res://preface/assets/renwukuang.png" id="4_30450"]
+[ext_resource type="Texture2D" uid="uid://ckkesqb71sx3e" path="res://preface/assets/木小匠古代全身图.png" id="4_d0i5d"]
+[ext_resource type="StyleBox" uid="uid://c0h7m1u5l6xu0" path="res://preface/tres/对话框背景.tres" id="6_b2j5i"]
+[ext_resource type="Texture2D" uid="uid://byvt2yib3cf37" path="res://preface/assets/duihuan_kuang.png" id="7_0esk8"]
+[ext_resource type="FontFile" uid="uid://2j8p1walwr3v" path="res://preface/assets/俐方体11号（Cubic11）.ttf" id="8_d1p8w"]
+[ext_resource type="AudioStream" uid="uid://bd01yxekwrflh" path="res://preface/assets/点击音效.wav" id="9_hge58"]
+[ext_resource type="FontFile" uid="uid://b57648n77b6yb" path="res://asset/fonts/Uranus_Pixel_11Px(1).ttf" id="9_xmplr"]
+[ext_resource type="VideoStream" uid="uid://bgscnqg8sm4b6" path="res://video/01.ogv" id="11_4gmkk"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bkgjh"]
+
+[sub_resource type="Animation" id="Animation_8si3t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-62, -244)]
+}
+
+[sub_resource type="Animation" id="Animation_2qvwi"]
+resource_name = "move_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 2.37841),
+"update": 0,
+"values": [Vector2(-257, -244), Vector2(-257, 70)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m8566"]
+_data = {
+&"RESET": SubResource("Animation_8si3t"),
+&"move_in": SubResource("Animation_2qvwi")
+}
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_d0i5d"]
+
+[sub_resource type="GDScript" id="GDScript_47v37"]
+script/source = "extends Panel
+
+func _ready():
+	# 调用函数设置背景
+	set_dialog_background(\"res://对话边框.png\")
+
+func set_dialog_background(texture_path: String):
+	# 创建 StyleBoxTexture
+	var style_box = StyleBoxTexture.new()
+
+	# 加载图片
+	var background_texture = load(texture_path)
+	if background_texture:
+		# 将图片设置为 StyleBoxTexture 的纹理
+		style_box.texture = background_texture
+
+		# 应用 StyleBox 到 Panel
+		add_theme_stylebox_override(\"panel\", style_box)
+	else:
+		print(\"无法加载图片：\", texture_path)
+"
+
+[sub_resource type="Animation" id="Animation_7revn"]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../木小匠:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../木小匠:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-214, -248)]
+}
+
+[sub_resource type="Animation" id="Animation_trwlt"]
+resource_name = "fade_out"
+
+[sub_resource type="Animation" id="Animation_2f0g6"]
+resource_name = "淡入"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vb0o8"]
+resource_name = "淡入_begin"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1.41421, 1.8025),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nnq8a"]
+resource_name = "淡出"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1.86607, 2.46229),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nnq8a"]
+_data = {
+&"RESET": SubResource("Animation_7revn"),
+&"fade_out": SubResource("Animation_trwlt"),
+&"淡入": SubResource("Animation_2f0g6"),
+&"淡入_begin": SubResource("Animation_vb0o8"),
+&"淡出": SubResource("Animation_nnq8a")
+}
+
+[node name="MoveToMainscene" type="Node2D"]
+script = ExtResource("1_b4wr4")
+
+[node name="蚕室" type="Sprite2D" parent="."]
+position = Vector2(6.5, -11.5)
+scale = Vector2(0.597396, 0.597222)
+texture = ExtResource("2_bkgjh")
+
+[node name="车轮" type="Sprite2D" parent="."]
+position = Vector2(100, 92)
+scale = Vector2(1.01913, 1.03862)
+texture = SubResource("CompressedTexture2D_bkgjh")
+script = ExtResource("3_30450")
+
+[node name="木小匠" type="Sprite2D" parent="."]
+position = Vector2(-214, -248)
+scale = Vector2(0.7, 0.469)
+texture = ExtResource("4_d0i5d")
+
+[node name="木小匠动画" type="AnimationPlayer" parent="木小匠"]
+libraries = {
+&"": SubResource("AnimationLibrary_m8566")
+}
+speed_scale = 0.5
+
+[node name="对话框UI" type="Control" parent="."]
+layout_mode = 3
+anchor_right = 0.5
+offset_left = -650.0
+offset_top = -516.0
+offset_right = -623.0
+offset_bottom = -366.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="角色背景" type="TextureRect" parent="对话框UI"]
+modulate = Color(1, 1, 1, 0.847059)
+layout_mode = 2
+offset_left = 102.0
+offset_top = 645.0
+offset_right = 298.0
+offset_bottom = 827.0
+texture = ExtResource("3_d0i5d")
+expand_mode = 1
+
+[node name="角色框" type="TextureRect" parent="对话框UI"]
+layout_mode = 2
+offset_left = 76.0
+offset_top = 610.0
+offset_right = 332.0
+offset_bottom = 859.0
+texture = ExtResource("4_30450")
+
+[node name="角色头像" type="TextureRect" parent="对话框UI"]
+layout_mode = 2
+offset_left = 48.0
+offset_top = 646.0
+offset_right = 348.0
+offset_bottom = 819.0
+texture = SubResource("CompressedTexture2D_d0i5d")
+expand_mode = 2
+
+[node name="对话框" type="Panel" parent="对话框UI"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 3.201
+offset_left = 295.0
+offset_top = 490.0
+offset_right = 1206.0
+offset_bottom = 354.85
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = ExtResource("6_b2j5i")
+script = SubResource("GDScript_47v37")
+
+[node name="对话框背景" type="TextureRect" parent="对话框UI/对话框"]
+layout_mode = 0
+offset_left = -18.0
+offset_top = -21.0
+offset_right = 933.0
+offset_bottom = 205.0
+texture = ExtResource("7_0esk8")
+expand_mode = 2
+
+[node name="对话内容" type="Label" parent="对话框UI/对话框"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 69.0
+offset_right = 217.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_xmplr")
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 2
+
+[node name="角色名" type="Label" parent="对话框UI/对话框"]
+layout_mode = 2
+offset_left = 11.0
+offset_top = 7.0
+offset_right = 76.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("8_d1p8w")
+theme_override_font_sizes/font_size = 36
+text = "宋应星"
+
+[node name="点击音效" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_hge58")
+
+[node name="打字音效" type="AudioStreamPlayer" parent="."]
+
+[node name="tips" type="Button" parent="."]
+offset_left = 373.0
+offset_top = -330.0
+offset_right = 576.0
+offset_bottom = -299.0
+theme_override_colors/font_disabled_color = Color(0.925451, 0.857851, 0.965631, 1)
+theme_override_fonts/font = ExtResource("8_d1p8w")
+theme_override_font_sizes/font_size = 15
+text = "点击鼠标进行下一个对话"
+
+[node name="转场遮罩" type="ColorRect" parent="."]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -659.0
+offset_top = -387.0
+offset_right = 612.0
+offset_bottom = 378.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="转场动画" type="AnimationPlayer" parent="转场遮罩"]
+libraries = {
+&"": SubResource("AnimationLibrary_nnq8a")
+}
+speed_scale = 0.107
+
+[node name="OpeningText" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -258.0
+offset_top = -83.0
+offset_right = 259.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.982343, 0.982342, 0.982342, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_d1p8w")
+theme_override_font_sizes/font_size = 36
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(10, -13)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+offset_left = -579.0
+offset_top = -344.0
+offset_right = 3261.0
+offset_bottom = 1816.0
+scale = Vector2(0.305, 0.305)
+stream = ExtResource("11_4gmkk")
+autoplay = true
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]

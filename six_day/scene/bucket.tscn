@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3 uid="uid://b2klal76nv16i"]
+
+[ext_resource type="Script" uid="uid://cm06kgm80u2tm" path="res://six_day/scripts/bucket.gd" id="1_w7174"]
+[ext_resource type="PackedScene" uid="uid://dbyctcrkmfmn2" path="res://six_day/scene/insect_3.tscn" id="2_jrr8q"]
+[ext_resource type="Texture2D" uid="uid://42s3dkqcjw6d" path="res://AssetBundle/Sprites/绔圭瓙.png" id="2_ox4ou"]
+[ext_resource type="AudioStream" uid="uid://6swo41f38ifj" path="res://six_day/asset/audio/正确.mp3" id="4_jrr8q"]
+[ext_resource type="AudioStream" uid="uid://cuy81w1mmv48" path="res://six_day/asset/audio/错误.mp3" id="5_x34xt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxnpv"]
+atlas = ExtResource("2_ox4ou")
+region = Rect2(180, 96, 299, 271)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ri467"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxnpv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bmu4v"]
+size = Vector2(774.544, 687.352)
+
+[node name="bucket" type="Area2D"]
+script = ExtResource("1_w7174")
+insect_3 = ExtResource("2_jrr8q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_ri467")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2.5, 1.50002)
+scale = Vector2(0.517724, 0.554301)
+shape = SubResource("RectangleShape2D_bmu4v")
+
+[node name="leaf_off_y" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_jrr8q")
+volume_db = -3.496
+
+[node name="leaf_off_n" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_x34xt")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

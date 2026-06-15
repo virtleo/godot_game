@@ -1,0 +1,280 @@
+[gd_scene load_steps=29 format=3 uid="uid://cydjhn5wsj0g7"]
+
+[ext_resource type="Script" uid="uid://b8t21sv3smd5v" path="res://six_day/scripts/evolve_process.gd" id="1_cn2mm"]
+[ext_resource type="PackedScene" uid="uid://dbyctcrkmfmn2" path="res://six_day/scene/insect_3.tscn" id="2_hq3wv"]
+[ext_resource type="Texture2D" uid="uid://ccveuwb8jne63" path="res://six_day/asset/picture/簇.jpg" id="2_qq4pk"]
+[ext_resource type="PackedScene" uid="uid://b2klal76nv16i" path="res://six_day/scene/bucket.tscn" id="2_rtypk"]
+[ext_resource type="PackedScene" uid="uid://b1wtwgauhqtrl" path="res://six_day/scene/insect_3_range.tscn" id="4_l33kh"]
+[ext_resource type="FontFile" uid="uid://qct6xvfqec2w" path="res://AssetBundle/Uranus_Pixel_11Px.ttf" id="6_hq3wv"]
+[ext_resource type="PackedScene" uid="uid://doieruyx0boiq" path="res://scene/tip_task/dialoue_ui.tscn" id="7_0y1wq"]
+[ext_resource type="PackedScene" uid="uid://pq6lonep1iu2" path="res://scene/tip_task/tip.tscn" id="8_5vmuo"]
+[ext_resource type="Resource" uid="uid://7rckgx73iirx" path="res://six_day/tres/tip_6.tres" id="9_sdvgb"]
+[ext_resource type="PackedScene" uid="uid://c8egny0ic0j4r" path="res://scene/none_scene_talkable.tscn" id="10_ok56n"]
+[ext_resource type="Script" uid="uid://chp4p6em5nj7q" path="res://Scripts/none_scene_talkable_chushi.gd" id="11_yag7i"]
+[ext_resource type="Script" uid="uid://dk13n1o2pxegf" path="res://Scripts/dialog/dialogue_group.gd" id="12_8f4kp"]
+[ext_resource type="Script" uid="uid://bo8hki4ei0gpf" path="res://Scripts/dialog/dialogue.gd" id="13_0674v"]
+[ext_resource type="Texture2D" uid="uid://xfo20j70klnk" path="res://five_day/assets/songyingxing.png" id="14_0y1wq"]
+[ext_resource type="Texture2D" uid="uid://cjct558mgkdvv" path="res://five_day/assets/muxiaojiang_gaoxin.png" id="15_5vmuo"]
+[ext_resource type="PackedScene" uid="uid://b5iguvqnyhmo5" path="res://scene/before_tip_talk.tscn" id="16_w53ij"]
+[ext_resource type="Texture2D" uid="uid://bg7ajyw1yu6ou" path="res://asset/sprites/muxiaojiang_gaoxin.png" id="17_5vmuo"]
+
+[sub_resource type="Resource" id="Resource_e6nkv"]
+script = ExtResource("13_0674v")
+name = "宋应星"
+content = "若用两蚕或四、五蚕共为茧则缫丝，丝甚粗，必取正独蚕茧而共取丝。"
+avatar = ExtResource("14_0y1wq")
+metadata/_custom_type_script = "uid://buk7neo0s4nr0"
+
+[sub_resource type="Resource" id="Resource_sdvgb"]
+script = ExtResource("13_0674v")
+name = "宋应星"
+content = "又务蚕蛹色，必喜采暗，不能缫丝。"
+avatar = ExtResource("14_0y1wq")
+metadata/_custom_type_script = "uid://buk7neo0s4nr0"
+
+[sub_resource type="Resource" id="Resource_ok56n"]
+script = ExtResource("13_0674v")
+name = "木小匠"
+content = "收到！！"
+avatar = ExtResource("15_5vmuo")
+metadata/_custom_type_script = "uid://buk7neo0s4nr0"
+
+[sub_resource type="Resource" id="Resource_v4tm3"]
+script = ExtResource("12_8f4kp")
+dialogue_list = Array[ExtResource("13_0674v")]([SubResource("Resource_e6nkv"), SubResource("Resource_sdvgb"), SubResource("Resource_ok56n")])
+metadata/_custom_type_script = "uid://0sj86veu3wpa"
+
+[sub_resource type="Resource" id="Resource_0y1wq"]
+script = ExtResource("13_0674v")
+name = "宋应星"
+content = "贵服有山、龙，华服以御天下。贱衣粗麻布，冬蔽体，以别于禽兽。皆由天所给。"
+avatar = ExtResource("14_0y1wq")
+metadata/_custom_type_script = "uid://buk7neo0s4nr0"
+
+[sub_resource type="Resource" id="Resource_yag7i"]
+script = ExtResource("13_0674v")
+name = "宋应星"
+content = "凡纺绩之为治乱纶词。士人少焉学，终身不见其象，岂非缺憾之至哉！"
+avatar = ExtResource("14_0y1wq")
+metadata/_custom_type_script = "uid://buk7neo0s4nr0"
+
+[sub_resource type="Resource" id="Resource_8f4kp"]
+script = ExtResource("13_0674v")
+name = "宋应星"
+content = "“先列饲蚕之法，以知丝源之所自。盖人物相丽，贵贱有章，天实为之矣。”"
+avatar = ExtResource("14_0y1wq")
+metadata/_custom_type_script = "uid://buk7neo0s4nr0"
+
+[sub_resource type="Resource" id="Resource_0674v"]
+script = ExtResource("13_0674v")
+name = "宋应星"
+content = "此蚕蛹既成，之下须缫丝矣……"
+avatar = ExtResource("14_0y1wq")
+metadata/_custom_type_script = "uid://buk7neo0s4nr0"
+
+[sub_resource type="Resource" id="Resource_whll1"]
+script = ExtResource("13_0674v")
+name = "宋应星"
+content = "少年，你做得很好"
+avatar = ExtResource("14_0y1wq")
+metadata/_custom_type_script = "uid://bo8hki4ei0gpf"
+
+[sub_resource type="Resource" id="Resource_fhkbm"]
+script = ExtResource("13_0674v")
+name = "木小匠"
+content = "嗯！（开心）"
+avatar = ExtResource("17_5vmuo")
+metadata/_custom_type_script = "uid://bo8hki4ei0gpf"
+
+[sub_resource type="Resource" id="Resource_5vmuo"]
+script = ExtResource("12_8f4kp")
+dialogue_list = Array[ExtResource("13_0674v")]([SubResource("Resource_0y1wq"), SubResource("Resource_yag7i"), SubResource("Resource_8f4kp"), SubResource("Resource_0674v"), SubResource("Resource_whll1"), SubResource("Resource_fhkbm")])
+metadata/_custom_type_script = "uid://0sj86veu3wpa"
+
+[node name="evolve_process" type="Node2D"]
+script = ExtResource("1_cn2mm")
+insect_3 = ExtResource("2_hq3wv")
+bucket1 = ExtResource("2_rtypk")
+bucket2 = ExtResource("2_rtypk")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1478.0
+offset_top = -867.0
+offset_right = 488.0
+offset_bottom = 279.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_qq4pk")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(3, 0)
+zoom = Vector2(0.395, 0.395)
+
+[node name="bucket" parent="." instance=ExtResource("2_rtypk")]
+position = Vector2(-1237, 625)
+
+[node name="range" type="Node2D" parent="."]
+visible = false
+
+[node name="circle1" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-1054, -110)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle2" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-884, 256)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle3" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-822, -27)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle4" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-723, -335)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle5" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-440, -89)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle6" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-150, -236)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle7" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(199, -98)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle8" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(369, -351)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle9" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(558, -22)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle10" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(804, 149)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle11" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(780, -169)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle12" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(577, -399)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle13" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(66, -391)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle14" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-386, -344)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle15" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-589, -397)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle16" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-975, -372)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle17" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-207, 125)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle18" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(-100, -43)
+scale = Vector2(0.7, 0.7)
+
+[node name="circle19" parent="range" instance=ExtResource("4_l33kh")]
+position = Vector2(356, -550)
+scale = Vector2(0.7, 0.7)
+
+[node name="CheckButton" type="CheckButton" parent="."]
+visible = false
+offset_left = -1447.0
+offset_top = -822.0
+offset_right = -1063.0
+offset_bottom = -677.0
+theme_override_font_sizes/font_size = 100
+text = "return "
+
+[node name="Label" type="Label" parent="."]
+offset_left = 419.0
+offset_top = 705.0
+offset_right = 1219.0
+offset_bottom = 805.0
+theme_override_colors/font_color = Color(0, 0.392157, 0.894118, 1)
+theme_override_fonts/font = ExtResource("6_hq3wv")
+theme_override_font_sizes/font_size = 100
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 416.0
+offset_top = 599.0
+offset_right = 1216.0
+offset_bottom = 699.0
+theme_override_colors/font_color = Color(0, 0.392157, 0.894118, 1)
+theme_override_fonts/font = ExtResource("6_hq3wv")
+theme_override_font_sizes/font_size = 100
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(-1990.93, 0)
+scale = Vector2(2.17, 2.17)
+transform = Transform2D(2.17, 0, 0, 2.17, -1990.93, 0)
+follow_viewport_enabled = true
+
+[node name="dialoue_ui" parent="CanvasLayer" instance=ExtResource("7_0y1wq")]
+offset_left = 343.747
+offset_top = -312.903
+offset_right = 343.747
+offset_bottom = -312.903
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+scale = Vector2(2.43, 2.43)
+transform = Transform2D(2.43, 0, 0, 2.43, 0, 0)
+follow_viewport_enabled = true
+
+[node name="Control" parent="CanvasLayer2" instance=ExtResource("8_5vmuo")]
+offset_left = -660.494
+offset_top = -334.156
+offset_right = -660.494
+offset_bottom = -334.156
+scale = Vector2(1.275, 1.275)
+tip_text = ExtResource("9_sdvgb")
+interact_change_time = {
+1: "6_cu"
+}
+insert_talk = {
+3: "background6.3"
+}
+tip_name = "part_6"
+metadata/_edit_use_anchors_ = true
+
+[node name="bk_talk" parent="." groups=["talk_item"] instance=ExtResource("10_ok56n")]
+position = Vector2(0, -2)
+script = ExtResource("11_yag7i")
+dialog_groups = Array[ExtResource("12_8f4kp")]([SubResource("Resource_v4tm3")])
+talk_name = "background6.2"
+
+[node name="Timer" type="Timer" parent="bk_talk"]
+wait_time = 0.5
+
+[node name="before_tip_talk" parent="." instance=ExtResource("16_w53ij")]
+position = Vector2(-458, 85)
+dialog_groups = Array[ExtResource("12_8f4kp")]([null, null, null, null])
+
+[node name="bk_talk2" parent="." groups=["talk_item"] instance=ExtResource("10_ok56n")]
+dialog_groups = Array[ExtResource("12_8f4kp")]([SubResource("Resource_5vmuo")])
+talk_name = "background6.3"
+
+[connection signal="pressed" from="CheckButton" to="." method="the_first_scene_end"]
+[connection signal="start_talk" from="CanvasLayer2/Control" to="." method="_on_control_start_talk"]
+[connection signal="talk_before_next_tip" from="CanvasLayer2/Control" to="." method="_on_control_talk_before_next_tip"]

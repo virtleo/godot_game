@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=3 uid="uid://pq6lonep1iu2"]
+
+[ext_resource type="Script" uid="uid://dnjxnfh1i8k8s" path="res://Scripts/tip_task/tip.gd" id="1_x4sqj"]
+[ext_resource type="Resource" uid="uid://b1tu2q6up0s1e" path="res://tres/test_tips.tres" id="2_kfgwv"]
+[ext_resource type="FontFile" uid="uid://b57648n77b6yb" path="res://asset/fonts/Uranus_Pixel_11Px(1).ttf" id="3_gl32b"]
+
+[node name="Control" type="Control" node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x4sqj")
+label = NodePath("HBoxContainer/VBoxContainer/MarginContainer/Label")
+tip_text = ExtResource("2_kfgwv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -427.0
+offset_bottom = 114.0
+grow_horizontal = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_gl32b")
+text = " Tips:"
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_gl32b")
+theme_override_font_sizes/font_size = 24
+text = "分拣桑叶"
+vertical_alignment = 1
+autowrap_mode = 3

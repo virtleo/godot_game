@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="Dialogue_group" load_steps=13 format=3 uid="uid://017g8ct248my"]
+
+[ext_resource type="Script" uid="uid://bo8hki4ei0gpf" path="res://Scripts/dialog/dialogue.gd" id="1_c2jsm"]
+[ext_resource type="Texture2D" uid="uid://6qaxqsirr38y" path="res://asset/sprites/muxiaojiang.png" id="2_nwg6r"]
+[ext_resource type="Texture2D" uid="uid://cw7ocsgk3agq6" path="res://asset/sprites/songyinxing.png" id="2_qucaf"]
+[ext_resource type="Script" uid="uid://dk13n1o2pxegf" path="res://Scripts/dialog/dialogue_group.gd" id="3_tuqof"]
+[ext_resource type="Texture2D" uid="uid://bg7ajyw1yu6ou" path="res://asset/sprites/muxiaojiang_gaoxin.png" id="4_y82xc"]
+
+[sub_resource type="Resource" id="Resource_fex63"]
+script = ExtResource("1_c2jsm")
+name = "木小匠"
+content = "你看这些蚕，虽然身体虚弱却还在努力吃桑叶，现在却将它们丢弃，唉——"
+avatar = ExtResource("2_nwg6r")
+
+[sub_resource type="Resource" id="Resource_sjeg7"]
+script = ExtResource("1_c2jsm")
+name = "宋应星"
+content = "此言差矣！昔者神农尝百草，知取舍方能存根本。"
+avatar = ExtResource("2_qucaf")
+
+[sub_resource type="Resource" id="Resource_xsv7i"]
+script = ExtResource("1_c2jsm")
+name = "木小匠"
+content = "但是这些蚕尚且还能蠕动……"
+avatar = ExtResource("2_nwg6r")
+
+[sub_resource type="Resource" id="Resource_qpusi"]
+script = ExtResource("1_c2jsm")
+name = "宋应星"
+content = "尔不见《齐民要术》载『三眠三起』之说？病蚕若存，犹如朽木蛀栋梁——"
+avatar = ExtResource("2_qucaf")
+
+[sub_resource type="Resource" id="Resource_bs6l8"]
+script = ExtResource("1_c2jsm")
+name = "宋应星"
+content = "岂不闻“蚕欲老，箔头明”之谚？昔有养蚕人怜病蚕，致满箔皆染僵病，终岁无丝可缫。"
+avatar = ExtResource("2_qucaf")
+
+[sub_resource type="Resource" id="Resource_6qfxx"]
+script = ExtResource("1_c2jsm")
+name = "宋应星"
+content = "今效《淮南子》所训“削株掘根，无与祸邻”，乃存十分雪白之根本。"
+avatar = ExtResource("2_qucaf")
+
+[sub_resource type="Resource" id="Resource_asgde"]
+script = ExtResource("1_c2jsm")
+name = "木小匠"
+content = "先生说的是！之前读《陈旉农书》，有“蚕事禁忌”篇说“务在除其病苗”，后生愚钝，今日方悟......"
+avatar = ExtResource("4_y82xc")
+
+[resource]
+script = ExtResource("3_tuqof")
+dialogue_list = Array[ExtResource("1_c2jsm")]([SubResource("Resource_fex63"), SubResource("Resource_sjeg7"), SubResource("Resource_xsv7i"), SubResource("Resource_qpusi"), SubResource("Resource_bs6l8"), SubResource("Resource_6qfxx"), SubResource("Resource_asgde")])

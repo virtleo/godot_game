@@ -1,0 +1,112 @@
+[gd_scene load_steps=15 format=3 uid="uid://b1syh2ou6n3j3"]
+
+[ext_resource type="Script" uid="uid://c64ngb2ytw83m" path="res://scripts/insect_unwell.gd" id="1_etigh"]
+[ext_resource type="Texture2D" uid="uid://b0im33o1joib6" path="res://AssetBundle/Sprites/蚕/坏蚕虫.png" id="2_wajir"]
+[ext_resource type="Texture2D" uid="uid://cupt5rgnfgvev" path="res://AssetBundle/Sprites/蚕/坏蚕虫2.png" id="3_6p7x2"]
+[ext_resource type="AudioStream" uid="uid://drdhndhruuixd" path="res://AssetBundle/Audio/吃零食声 - 日常饮食.mp3" id="3_40fb1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50ah1"]
+atlas = ExtResource("2_wajir")
+region = Rect2(0, 0, 1920, 1920)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8bwp"]
+atlas = ExtResource("2_wajir")
+region = Rect2(1920, 0, 1920, 1920)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qbv5"]
+atlas = ExtResource("2_wajir")
+region = Rect2(3840, 0, 1920, 1920)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4v200"]
+atlas = ExtResource("2_wajir")
+region = Rect2(5760, 0, 1920, 1920)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amnt6"]
+atlas = ExtResource("3_6p7x2")
+region = Rect2(0, 0, 1920, 1920)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ew6nj"]
+atlas = ExtResource("3_6p7x2")
+region = Rect2(1920, 0, 1920, 1920)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sx61l"]
+atlas = ExtResource("3_6p7x2")
+region = Rect2(3840, 0, 1920, 1920)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nobhu"]
+atlas = ExtResource("3_6p7x2")
+region = Rect2(5760, 0, 1920, 1920)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dn1p4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50ah1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8bwp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qbv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4v200")
+}],
+"loop": true,
+"name": &"unwell1",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amnt6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ew6nj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sx61l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nobhu")
+}],
+"loop": true,
+"name": &"unwell2",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2o1q"]
+size = Vector2(84, 42)
+
+[node name="insect_unwell" type="Area2D"]
+z_index = 4
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_etigh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(3, 12)
+rotation = -0.390163
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_dn1p4")
+animation = &"unwell1"
+frame_progress = 0.00584885
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3.00014, 2.99992)
+rotation = 1.5708
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_c2o1q")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(2.38419e-07, -4.17233e-07)
+scale = Vector2(0.7, 1.2)
+
+[node name="eat" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_40fb1")
+volume_db = -30.0
+
+[node name="Line2D" type="Line2D" parent="."]
+visible = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

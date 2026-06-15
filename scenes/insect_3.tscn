@@ -1,0 +1,137 @@
+[gd_scene load_steps=19 format=3 uid="uid://bq04sy4vbe1ck"]
+
+[ext_resource type="Script" uid="uid://c5aptm2enwkvt" path="res://Scripts/insect_3.gd" id="1_v1567"]
+[ext_resource type="Texture2D" uid="uid://b1imb2u0441kt" path="res://AssetBundle/蚕/化蛹.png" id="2_mb5e5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwu6c"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(0, 0, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yuvx"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(1600, 0, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ui768"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(3200, 0, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_048kn"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(4800, 0, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58tvb"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(6400, 0, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qveyh"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(8000, 0, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypuk0"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(9600, 0, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtr01"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(0, 1600, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f16fr"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(1600, 1600, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8itea"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(3200, 1600, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cwjb"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(4800, 1600, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epc51"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(6400, 1600, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gac2"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(8000, 1600, 1600, 1600)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlvrl"]
+atlas = ExtResource("2_mb5e5")
+region = Rect2(9600, 1600, 1600, 1600)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yh1kt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwu6c")
+}],
+"loop": true,
+"name": &"insect_3",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwu6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2yuvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ui768")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_048kn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58tvb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qveyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypuk0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtr01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f16fr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8itea")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cwjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epc51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gac2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rlvrl")
+}],
+"loop": false,
+"name": &"process",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v1567"]
+radius = 30.7692
+height = 160.0
+
+[node name="insect_3" type="Area2D"]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_v1567")
+
+[node name="insect_3" type="AnimatedSprite2D" parent="."]
+position = Vector2(-9, -12)
+scale = Vector2(0.12, 0.12)
+sprite_frames = SubResource("SpriteFrames_yh1kt")
+animation = &"process"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+scale = Vector2(0.65, 0.65)
+shape = SubResource("CapsuleShape2D_v1567")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Texts" load_steps=2 format=3 uid="uid://d2q4fu76cryky"]
+
+[ext_resource type="Script" uid="uid://dmtugfkfosgwa" path="res://jiesuan/texts.gd" id="1_cmwcv"]
+
+[resource]
+script = ExtResource("1_cmwcv")
+content = Array[String](["凡清明逝三日，蚕䖢即不偎衣、衾暖
+气，自然生出。蚕室宜向东南，周围
+用纸糊风隙，上无棚板者宜顶格。值
+寒冷则用炭火于室内助暖。
+", "凡初乳蚕将桑叶切为细条，切叶不束
+稻麦稿为之则不损刀。摘叶用瓮坛盛,
+不欲风吹枯悴.", "凡蚕大眠以后，径食湿叶。雨天摘来
+者，任从铺地加餐。晴天摘来者，以
+水洒湿而饲之，则丝有光泽。未大眠
+时，雨天摘叶用绳悬挂透风檐下，时
+振其绳，待风吹干。若用手掌拍干，
+", "则叶焦而不滋润，他时丝亦枯色。凡
+食叶，眠前必令饱足而眠，眠起即迟
+半日上叶无妨也。雾天湿叶甚坏蚕，
+其晨有雾切勿摘叶。待雾收时，或晴
+或雨，方剪伐也。露珠水亦待旴干而
+后剪摘。"])

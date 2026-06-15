@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdxkdbke05jqb"]
+
+[ext_resource type="Script" uid="uid://dh7utivha50wm" path="res://global/mouse_click_limit.gd" id="1_w8dp7"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_w8dp7")

@@ -1,0 +1,438 @@
+[gd_scene load_steps=59 format=3 uid="uid://bkpqudbuaicp8"]
+
+[ext_resource type="Script" uid="uid://dblisa0vj16bq" path="res://Scripts/my_world.gd" id="1_wlixr"]
+[ext_resource type="PackedScene" uid="uid://c1pbh5d4x5p8n" path="res://scene/player.tscn" id="2_lywvh"]
+[ext_resource type="Script" uid="uid://dkk02tj8dyb7k" path="res://Scripts/player.gd" id="3_3gqso"]
+[ext_resource type="Texture2D" uid="uid://248gq3ykok4b" path="res://asset/sprites/final_background.png" id="4_pnuwy"]
+[ext_resource type="Texture2D" uid="uid://6qaxqsirr38y" path="res://asset/sprites/muxiaojiang.png" id="5_yxgio"]
+[ext_resource type="PackedScene" uid="uid://dvjkfojajgj6j" path="res://scene/entry_point.tscn" id="6_8htkl"]
+[ext_resource type="Texture2D" uid="uid://cw7ocsgk3agq6" path="res://asset/sprites/songyinxing.png" id="6_cucqr"]
+[ext_resource type="PackedScene" uid="uid://c6mhxoeujdi8w" path="res://scene/inventoryui.tscn" id="7_pup6t"]
+[ext_resource type="Resource" uid="uid://dvjdns4hv76le" path="res://tres/part_1_tip.tres" id="9_glsbj"]
+[ext_resource type="PackedScene" uid="uid://c8egny0ic0j4r" path="res://scene/none_scene_talkable.tscn" id="10_4wp76"]
+[ext_resource type="Script" uid="uid://chp4p6em5nj7q" path="res://Scripts/none_scene_talkable_chushi.gd" id="10_a4y6c"]
+[ext_resource type="Script" uid="uid://dk13n1o2pxegf" path="res://Scripts/dialog/dialogue_group.gd" id="11_x4o5b"]
+[ext_resource type="Script" uid="uid://bo8hki4ei0gpf" path="res://Scripts/dialog/dialogue.gd" id="12_foapv"]
+[ext_resource type="Texture2D" uid="uid://c8m7teclv0alc" path="res://asset/sprites/muxiaojiang_yihuo.png" id="15_0l1w1"]
+[ext_resource type="Script" uid="uid://ieqxhenlg6xw" path="res://Scripts/part1/box.gd" id="15_an0i0"]
+[ext_resource type="PackedScene" uid="uid://d1sie4imdjrq6" path="res://scene/interact.tscn" id="15_tqy3m"]
+[ext_resource type="Texture2D" uid="uid://rhoacw4enfis" path="res://asset/sprites/chouti.png" id="16_xs8fe"]
+[ext_resource type="PackedScene" uid="uid://doieruyx0boiq" path="res://scene/tip_task/dialoue_ui.tscn" id="17_y2do2"]
+[ext_resource type="PackedScene" uid="uid://pq6lonep1iu2" path="res://scene/tip_task/tip.tscn" id="18_1al66"]
+[ext_resource type="PackedScene" uid="uid://cwmlaiak5anwg" path="res://scene/get_gameitem.tscn" id="18_4kdio"]
+[ext_resource type="Texture2D" uid="uid://857tgn3xc5yu" path="res://asset/sprites/prompt.png" id="18_6cgey"]
+[ext_resource type="Script" uid="uid://bwvj53k4xse5x" path="res://Scripts/part1/canbu_take.gd" id="19_m0wtk"]
+[ext_resource type="PackedScene" uid="uid://d32uhjabnn524" path="res://scene/interact_to_plane.tscn" id="21_5oakl"]
+[ext_resource type="Script" uid="uid://dyrswbokchjek" path="res://Scripts/part1/bu_take.gd" id="21_ytyqj"]
+[ext_resource type="Texture2D" uid="uid://dntyovvqgnus0" path="res://asset/sprites/kuangprompt.png" id="22_keyjo"]
+[ext_resource type="PackedScene" uid="uid://b5iguvqnyhmo5" path="res://scene/before_tip_talk.tscn" id="23_ccmdc"]
+[ext_resource type="FontFile" uid="uid://b57648n77b6yb" path="res://asset/fonts/Uranus_Pixel_11Px(1).ttf" id="24_52i6a"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xvsrt"]
+
+[sub_resource type="Resource" id="Resource_13gsp"]
+script = ExtResource("12_foapv")
+name = "宋应星"
+content = "“乃服衣裳，其质则造物之所具也” 属于植物一类的有棉、大麻、苘麻和葛；属于禽兽与昆虫之类的有皮、毛、丝、绵，两类各占一半，足够做衣服了。"
+avatar = ExtResource("6_cucqr")
+
+[sub_resource type="Resource" id="Resource_2qbnj"]
+script = ExtResource("12_foapv")
+name = "木小匠"
+content = "先生，请问我们确定是要做衣服吗(๑•̌.•̑๑)ˀ̣ˀ̣？这里看起来像是养蚕室"
+avatar = ExtResource("15_0l1w1")
+
+[sub_resource type="Resource" id="Resource_f10dc"]
+script = ExtResource("12_foapv")
+name = "宋应星"
+content = "天孙机杼，传巧人间。”虽然织机已遍布于天下，然而见过提花机纺织技巧的有多少人呢？“治乱经纶”字义，学者童而习之，而终身不见其形象，岂非缺憾也！我们从养蚕开始，此乃“知丝源之所自”"
+avatar = ExtResource("6_cucqr")
+
+[sub_resource type="Resource" id="Resource_bx3ir"]
+script = ExtResource("12_foapv")
+name = "木小匠"
+content = "我明白了，先生，“饮水思源”嘛——听说均等数目的蚕蛾交配能生出蚕卵，交配之后，雄蛾体内枯竭而死，雌蛾则即时生卵。生命真的很短暂呀。"
+avatar = ExtResource("5_yxgio")
+
+[sub_resource type="Resource" id="Resource_n2jcm"]
+script = ExtResource("12_foapv")
+name = "宋应星"
+content = "蚕蛾殒身继嗣，形灭而精魂不灭，以须臾之躯尽延嗣大义；嘉湖桑楮重笺，岁序轮回犹可复承其卵——此天工之巧合阴阳消长，岂非『道法自然，万物并育』之明证耶？"
+avatar = ExtResource("6_cucqr")
+
+[sub_resource type="Resource" id="Resource_kyog3"]
+script = ExtResource("12_foapv")
+name = "任务"
+content = "移动到柜子前并打开柜子，露出内部蚕纸，表面蚕卵均匀铺开。来到蚕匾处，将蚕纸小心置其上。"
+
+[sub_resource type="Resource" id="Resource_ext78"]
+script = ExtResource("11_x4o5b")
+dialogue_list = Array[ExtResource("12_foapv")]([SubResource("Resource_13gsp"), SubResource("Resource_2qbnj"), SubResource("Resource_f10dc"), SubResource("Resource_bx3ir"), SubResource("Resource_n2jcm"), SubResource("Resource_kyog3")])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_utw1o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4i35l"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12pau"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgdeq"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6s73k"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(150, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv4xe"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(200, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu1i6"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(250, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0gem6"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(0, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vd50m"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(50, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5xco"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(100, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18oyh"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(150, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00j2i"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(200, 50, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0og3"]
+atlas = ExtResource("18_6cgey")
+region = Rect2(250, 50, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_unm5v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4i35l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12pau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgdeq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6s73k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv4xe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fu1i6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0gem6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vd50m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5xco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18oyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00j2i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0og3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hu4b"]
+atlas = ExtResource("22_keyjo")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_et2ci"]
+atlas = ExtResource("22_keyjo")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epibk"]
+atlas = ExtResource("22_keyjo")
+region = Rect2(100, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y483c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hu4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_et2ci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epibk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ihcyk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eadd0"]
+size = Vector2(20, 19.1837)
+
+[sub_resource type="Resource" id="Resource_8wnxr"]
+script = ExtResource("12_foapv")
+name = "木小匠"
+content = "拿到蚕纸了"
+avatar = ExtResource("5_yxgio")
+
+[sub_resource type="Resource" id="Resource_y8bi5"]
+script = ExtResource("12_foapv")
+name = "宋应星"
+content = "蚕种至珍，须择荫处贮之。当以竹匾为床，承其精魄。"
+avatar = ExtResource("6_cucqr")
+
+[sub_resource type="Resource" id="Resource_iwcs5"]
+script = ExtResource("11_x4o5b")
+dialogue_list = Array[ExtResource("12_foapv")]([SubResource("Resource_8wnxr"), SubResource("Resource_y8bi5")])
+
+[node name="Node2D" type="Node2D" groups=["talk_item"]]
+script = ExtResource("1_wlixr")
+
+[node name="player" parent="." instance=ExtResource("2_lywvh")]
+z_index = 5
+position = Vector2(430, 650)
+scale = Vector2(2, 2)
+collision_layer = 2
+script = ExtResource("3_3gqso")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.395, 0.395)
+
+[node name="map" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="map"]
+position = Vector2(3, 0)
+scale = Vector2(1.51, 1.51)
+texture = ExtResource("4_pnuwy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map"]
+position = Vector2(-1172, 668)
+shape = SubResource("WorldBoundaryShape2D_xvsrt")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map"]
+position = Vector2(1070, 668)
+rotation = -1.5708
+shape = SubResource("WorldBoundaryShape2D_xvsrt")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map"]
+position = Vector2(-1345, 105)
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_xvsrt")
+
+[node name="birth_location" parent="." groups=["entry_points"] instance=ExtResource("6_8htkl")]
+position = Vector2(123, 691)
+
+[node name="mubian_location" parent="." groups=["entry_points"] instance=ExtResource("6_8htkl")]
+position = Vector2(-450, 691)
+lr = 1
+
+[node name="inventoryui" parent="." instance=ExtResource("7_pup6t")]
+follow_viewport_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(-1990.93, 0)
+scale = Vector2(2.17, 2.17)
+transform = Transform2D(2.17, 0, 0, 2.17, -1990.93, 0)
+follow_viewport_enabled = true
+
+[node name="dialoue_ui" parent="CanvasLayer" instance=ExtResource("17_y2do2")]
+offset_left = 343.747
+offset_top = -312.903
+offset_right = 343.747
+offset_bottom = -312.903
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+scale = Vector2(2.43, 2.43)
+transform = Transform2D(2.43, 0, 0, 2.43, 0, 0)
+follow_viewport_enabled = true
+
+[node name="Control" parent="CanvasLayer2" instance=ExtResource("18_1al66")]
+offset_left = -440.741
+offset_top = -291.77
+offset_right = -440.741
+offset_bottom = -291.77
+tip_text = ExtResource("9_glsbj")
+interact_change_time = {
+1: "1_box",
+2: "1_mubian"
+}
+take_change_time = {
+3: "1_bu"
+}
+tip_name = "part_1"
+
+[node name="bk_talk" parent="." groups=["talk_item"] instance=ExtResource("10_4wp76")]
+script = ExtResource("10_a4y6c")
+dialog_groups = Array[ExtResource("11_x4o5b")]([SubResource("Resource_ext78")])
+talk_name = "background1"
+
+[node name="Timer" type="Timer" parent="bk_talk"]
+wait_time = 0.5
+
+[node name="box" type="Node2D" parent="."]
+position = Vector2(-325, 346)
+script = ExtResource("15_an0i0")
+
+[node name="Area2D" parent="box" instance=ExtResource("15_tqy3m")]
+interact_name = "1_box"
+
+[node name="Sprite2D" type="Sprite2D" parent="box/Area2D"]
+visible = false
+position = Vector2(-2, 2)
+scale = Vector2(0.285, 0.285)
+texture = ExtResource("16_xs8fe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="box/Area2D"]
+scale = Vector2(8.88, 14.64)
+shape = SubResource("RectangleShape2D_utw1o")
+
+[node name="interactPrompt" type="AnimatedSprite2D" parent="box/Area2D"]
+visible = false
+position = Vector2(0, -203.96)
+scale = Vector2(3.57, 3.57)
+sprite_frames = SubResource("SpriteFrames_unm5v")
+autoplay = "default"
+frame_progress = 0.378996
+
+[node name="kuangprompt" type="AnimatedSprite2D" parent="box/Area2D"]
+visible = false
+position = Vector2(-1.00001, -5)
+scale = Vector2(5.631, 8.578)
+sprite_frames = SubResource("SpriteFrames_y483c")
+autoplay = "default"
+frame_progress = 0.0422485
+
+[node name="get_gameitem" parent="box" instance=ExtResource("18_4kdio")]
+script = ExtResource("19_m0wtk")
+item_data = {
+"name": "can_paper",
+"placeable": true,
+"texture": "res://asset/sprites/part_1/can_paper.png"
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="box/get_gameitem"]
+scale = Vector2(8.88, 14.64)
+shape = SubResource("RectangleShape2D_utw1o")
+
+[node name="PickupPrompt" type="AnimatedSprite2D" parent="box/get_gameitem"]
+visible = false
+position = Vector2(0, -203)
+scale = Vector2(3.57, 3.57)
+sprite_frames = SubResource("SpriteFrames_unm5v")
+autoplay = "default"
+frame_progress = 0.96134
+
+[node name="kuangprompt" type="AnimatedSprite2D" parent="box/get_gameitem"]
+visible = false
+position = Vector2(-1.00001, -5)
+scale = Vector2(5.631, 8.578)
+sprite_frames = SubResource("SpriteFrames_y483c")
+autoplay = "default"
+frame_progress = 0.543745
+
+[node name="get_bu" type="Node2D" parent="."]
+position = Vector2(-247, -40)
+script = ExtResource("15_an0i0")
+
+[node name="get_gameitem" parent="get_bu" instance=ExtResource("18_4kdio")]
+position = Vector2(-8, 128)
+script = ExtResource("21_ytyqj")
+item_data = {
+"name": "1_bu",
+"placeable": true,
+"texture": "res://asset/sprites/part_1/bu.png"
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="get_bu/get_gameitem"]
+scale = Vector2(6.48, 1.92)
+shape = SubResource("RectangleShape2D_ihcyk")
+
+[node name="PickupPrompt" type="AnimatedSprite2D" parent="get_bu/get_gameitem"]
+visible = false
+position = Vector2(0, -93)
+scale = Vector2(3.57, 3.57)
+sprite_frames = SubResource("SpriteFrames_unm5v")
+autoplay = "default"
+frame_progress = 0.704322
+
+[node name="kuangprompt" type="AnimatedSprite2D" parent="get_bu/get_gameitem"]
+visible = false
+position = Vector2(2.99999, -3)
+scale = Vector2(3.44, 1.44)
+sprite_frames = SubResource("SpriteFrames_y483c")
+autoplay = "default"
+frame = 2
+frame_progress = 0.379613
+
+[node name="mubian" type="Node2D" parent="."]
+position = Vector2(-463, 87)
+
+[node name="Area2D" parent="mubian" instance=ExtResource("21_5oakl")]
+path = "res://scene/planescene.tscn"
+interact_name = "1_mubian"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mubian/Area2D"]
+position = Vector2(0, 1.6)
+scale = Vector2(8.76, 3.92)
+shape = SubResource("RectangleShape2D_eadd0")
+
+[node name="interactPrompt" type="AnimatedSprite2D" parent="mubian/Area2D"]
+visible = false
+position = Vector2(0, -133)
+scale = Vector2(3.57, 3.57)
+sprite_frames = SubResource("SpriteFrames_unm5v")
+autoplay = "default"
+frame_progress = 0.232356
+
+[node name="kuangprompt" type="AnimatedSprite2D" parent="mubian/Area2D"]
+visible = false
+position = Vector2(2.99999, -17)
+scale = Vector2(3.95, 2.9982)
+sprite_frames = SubResource("SpriteFrames_y483c")
+autoplay = "default"
+frame_progress = 0.179073
+
+[node name="before_tip_talk" parent="." instance=ExtResource("23_ccmdc")]
+position = Vector2(-458, 85)
+dialog_groups = Array[ExtResource("11_x4o5b")]([null, SubResource("Resource_iwcs5"), null, null, null])
+
+[node name="Label" type="Label" parent="."]
+offset_left = -1395.0
+offset_top = -716.0
+offset_right = -1092.0
+offset_bottom = -614.0
+theme_override_fonts/font = ExtResource("24_52i6a")
+theme_override_font_sizes/font_size = 101
+text = "第一天"
+
+[connection signal="talk_before_next_tip" from="CanvasLayer2/Control" to="." method="_on_control_talk_before_next_tip"]
+[connection signal="can_take" from="box/Area2D" to="box" method="_on_area_2d_can_take"]
+[connection signal="interacted" from="box/Area2D" to="box/Area2D" method="_on_interacted"]

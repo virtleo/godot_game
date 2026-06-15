@@ -1,0 +1,141 @@
+[gd_scene load_steps=14 format=3 uid="uid://brwhh4dt8o4m3"]
+
+[ext_resource type="Script" uid="uid://bw5413du22fgj" path="res://scene/help_menu/help_menu.gd" id="1_0alta"]
+[ext_resource type="Texture2D" uid="uid://248gq3ykok4b" path="res://asset/sprites/final_background.png" id="2_vyq6y"]
+[ext_resource type="VideoStream" uid="uid://c5vm3o1qdagod" path="res://asset/video/interact.ogv" id="3_mj8u2"]
+[ext_resource type="PackedScene" uid="uid://chjpm2efqbjdx" path="res://scene/button.tscn" id="4_y06tf"]
+[ext_resource type="Script" uid="uid://b6hpm2643j62g" path="res://Scripts/back_plane_button.gd" id="5_ugq1g"]
+[ext_resource type="FontFile" uid="uid://boc7xjbl7tunj" path="res://jiesuan/俐方体11号（Cubic11）.ttf" id="6_mr2sd"]
+[ext_resource type="Texture2D" uid="uid://dku144g3aamgq" path="res://asset/sprites/gdb-keyboard-2.png" id="7_drfub"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6lanw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qw1ln"]
+atlas = ExtResource("7_drfub")
+region = Rect2(96, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7r7m"]
+atlas = ExtResource("7_drfub")
+region = Rect2(96, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2knv"]
+atlas = ExtResource("7_drfub")
+region = Rect2(96, 272, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61yu1"]
+atlas = ExtResource("7_drfub")
+region = Rect2(96, 384, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m3fg6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qw1ln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7r7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2knv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61yu1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="help_menu" type="Node2D"]
+script = ExtResource("1_0alta")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.395, 0.395)
+
+[node name="map" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="map"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(3, 0)
+scale = Vector2(1.51, 1.51)
+texture = ExtResource("2_vyq6y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map"]
+position = Vector2(-1172, 668)
+shape = SubResource("WorldBoundaryShape2D_6lanw")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map"]
+position = Vector2(1070, 668)
+rotation = -1.5708
+shape = SubResource("WorldBoundaryShape2D_6lanw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map"]
+position = Vector2(-1345, 105)
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_6lanw")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -674.0
+offset_top = -669.0
+offset_right = 1246.0
+offset_bottom = 419.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.675, 0.675)
+pivot_offset = Vector2(963.385, 0)
+stream = ExtResource("3_mj8u2")
+autoplay = true
+loop = true
+
+[node name="Button" parent="." instance=ExtResource("4_y06tf")]
+offset_left = 1144.0
+offset_top = 638.0
+offset_right = 1200.0
+offset_bottom = 669.0
+scale = Vector2(4, 4)
+text = "下一个"
+script = ExtResource("5_ugq1g")
+path = "res://scene/help_menu_biaoti/help_menu_3.tscn"
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -403.0
+offset_top = 411.0
+offset_right = 410.0
+offset_bottom = 558.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_mr2sd")
+theme_override_font_sizes/font_size = 80
+text = "E键对物品进行交互"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-11, 246)
+scale = Vector2(13.145, 13.145)
+sprite_frames = SubResource("SpriteFrames_m3fg6")
+autoplay = "default"
+frame_progress = 0.932454
+
+[node name="Button2" parent="." instance=ExtResource("4_y06tf")]
+offset_left = -1392.0
+offset_top = 638.0
+offset_right = -1336.0
+offset_bottom = 669.0
+scale = Vector2(4, 4)
+text = "上一个"
+script = ExtResource("5_ugq1g")
+path = "res://scene/help_menu_biaoti/help_menu.tscn"
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Tips" load_steps=2 format=3 uid="uid://7rckgx73iirx"]
+
+[ext_resource type="Script" uid="uid://c0ykpboirn80f" path="res://Scripts/tip_task/Tips.gd" id="1_w0k7c"]
+
+[resource]
+script = ExtResource("1_w0k7c")
+content = Array[String](["和宋应星交流", "去看看蚕的生茧情况", "挑选蚕茧", "和宋应星交流"])
+metadata/_custom_type_script = "uid://dt7nvi7jtm4m7"

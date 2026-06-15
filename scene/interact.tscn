@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d1sie4imdjrq6"]
+
+[ext_resource type="Script" uid="uid://bnp0t17xed61y" path="res://Scripts/interact.gd" id="1_wydhq"]
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_wydhq")

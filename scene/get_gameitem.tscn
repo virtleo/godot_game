@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cwmlaiak5anwg"]
+
+[ext_resource type="Script" uid="uid://cd0vq40o21io6" path="res://Scripts/item_take/get_gameitem.gd" id="1_xjh7l"]
+
+[node name="get_gameitem" type="Area2D" groups=["gameitem"]]
+collision_mask = 3
+script = ExtResource("1_xjh7l")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

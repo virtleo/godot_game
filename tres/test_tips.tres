@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Tips" load_steps=2 format=3 uid="uid://b1tu2q6up0s1e"]
+
+[ext_resource type="Script" uid="uid://c0ykpboirn80f" path="res://Scripts/tip_task/Tips.gd" id="1_fki32"]
+
+[resource]
+script = ExtResource("1_fki32")
+content = Array[String](["和宋应星交谈", "拿取桑叶", "燃烧桑叶，祛除恶气", "观察蚕的状况", "和宋应星交流"])

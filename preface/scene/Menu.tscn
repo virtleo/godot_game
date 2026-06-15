@@ -1,0 +1,162 @@
+[gd_scene load_steps=20 format=3 uid="uid://dhumymu5wfgky"]
+
+[ext_resource type="Script" uid="uid://el1k0mxug0gl" path="res://preface/script/menu.gd" id="1_3nwk0"]
+[ext_resource type="Texture2D" uid="uid://riamxjcujjs4" path="res://preface/assets/开始界面背景.png" id="2_7j22f"]
+[ext_resource type="Theme" uid="uid://b0v7agusikbmx" path="res://preface/tres/button_theme.tres" id="2_8moqm"]
+[ext_resource type="Script" uid="uid://ck21o7n05uik5" path="res://preface/script/button_container.gd" id="2_n5gji"]
+[ext_resource type="FontFile" uid="uid://2j8p1walwr3v" path="res://preface/assets/俐方体11号（Cubic11）.ttf" id="2_rgvae"]
+[ext_resource type="Script" uid="uid://dsasb5d0lfvmr" path="res://preface/script/camera_2d.gd" id="2_ulot2"]
+[ext_resource type="Script" uid="uid://burxnhaxngwcf" path="res://preface/script/animation_player.gd" id="3_jnaq1"]
+[ext_resource type="AudioStream" uid="uid://bd01yxekwrflh" path="res://preface/assets/点击音效.wav" id="3_rgvae"]
+[ext_resource type="Script" uid="uid://dwr0ed1nubr08" path="res://preface/script/UI.gd" id="4_3nwk0"]
+[ext_resource type="Script" uid="uid://d25hdk0vqm1oi" path="res://preface/script/Button_them.gd" id="5_sd5c8"]
+[ext_resource type="Texture2D" uid="uid://beoq463pehn52" path="res://preface/assets/图标.png" id="9_lafyx"]
+[ext_resource type="AudioStream" uid="uid://cw5doiuy7pl7s" path="res://preface/assets/休闲游戏主界面背景音乐.mp3" id="12_csmxi"]
+[ext_resource type="Texture2D" uid="uid://do7pm8q2tiemf" path="res://preface/assets/biaoti.png" id="13_ljyb7"]
+
+[sub_resource type="Animation" id="Animation_jnaq1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:zoom")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7j22f"]
+resource_name = "move_qh"
+length = 20.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:zoom")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10, 20),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(3, 3), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ulot2"]
+_data = {
+&"RESET": SubResource("Animation_jnaq1"),
+&"move_qh": SubResource("Animation_7j22f")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_csmxi"]
+texture = ExtResource("9_lafyx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lafyx"]
+texture = ExtResource("9_lafyx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oga3l"]
+texture = ExtResource("9_lafyx")
+
+[node name="Menu" type="Node2D"]
+script = ExtResource("1_3nwk0")
+metadata/_edit_horizontal_guides_ = [-439.0]
+
+[node name="DynamicBackground" type="TextureRect" parent="."]
+top_level = true
+offset_left = -2.0
+offset_top = -3.0
+offset_right = 1147.0
+offset_bottom = 641.0
+texture = ExtResource("2_7j22f")
+expand_mode = 1
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(572, 323)
+script = ExtResource("2_ulot2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_ulot2")
+}
+speed_scale = 0.5
+script = ExtResource("3_jnaq1")
+
+[node name="UI" type="CanvasLayer" parent="."]
+offset = Vector2(-31.085, 136.24)
+transform = Transform2D(1, 0, 0, 1, -31.085, 136.24)
+script = ExtResource("4_3nwk0")
+
+[node name="ButtonContainer" type="VBoxContainer" parent="UI"]
+offset_left = 450.0
+offset_top = 200.0
+offset_right = 750.0
+offset_bottom = 450.0
+theme = ExtResource("2_8moqm")
+theme_override_constants/separation = 20
+script = ExtResource("2_n5gji")
+
+[node name="StartButton" type="Button" parent="UI/ButtonContainer"]
+layout_mode = 2
+tooltip_text = "点击开始游戏"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_rgvae")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_csmxi")
+text = "开始游戏"
+
+[node name="ContinueButton" type="Button" parent="UI/ButtonContainer"]
+visible = false
+layout_mode = 2
+tooltip_text = "点击继续游戏"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_rgvae")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_lafyx")
+text = "继续游戏"
+
+[node name="ExitButton" type="Button" parent="UI/ButtonContainer"]
+layout_mode = 2
+tooltip_text = "点击结束游戏"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_rgvae")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_oga3l")
+text = "退出游戏"
+
+[node name="HelpButton" type="Button" parent="UI/ButtonContainer"]
+layout_mode = 2
+tooltip_text = "点击游戏帮助"
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_rgvae")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_oga3l")
+text = "游戏帮助"
+
+[node name="biaoti" type="TextureRect" parent="UI"]
+offset_left = -176.915
+offset_top = -80.24
+offset_right = 1279.08
+offset_bottom = 735.76
+mouse_filter = 2
+texture = ExtResource("13_ljyb7")
+
+[node name="ButtonSound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-400, 525)
+stream = ExtResource("3_rgvae")
+volume_db = -20.944
+
+[node name="Node" type="Node" parent="."]
+script = ExtResource("5_sd5c8")
+
+[node name="bgm" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_csmxi")
+parameters/looping = true
+
+[connection signal="pressed" from="UI/ButtonContainer/HelpButton" to="." method="_on_help_button_pressed"]

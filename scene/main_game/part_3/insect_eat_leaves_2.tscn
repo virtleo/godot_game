@@ -1,0 +1,227 @@
+[gd_scene load_steps=39 format=3 uid="uid://dwgqu7pxxhne1"]
+
+[ext_resource type="Script" uid="uid://dvxi8neaqt42n" path="res://Scripts/insect_eat_leaves_2.gd" id="1_rx62y"]
+[ext_resource type="PackedScene" uid="uid://c4p1m2hisugi0" path="res://scenes/bad_leaf.tscn" id="2_33q2o"]
+[ext_resource type="PackedScene" uid="uid://5xhkp66q6tqk" path="res://scenes/well_leaf.tscn" id="3_8itob"]
+[ext_resource type="Texture2D" uid="uid://bq5nucjqc6ffm" path="res://AssetBundle/好桑叶/喂养一龄蚕的桑叶.png" id="4_mk3u1"]
+[ext_resource type="PackedScene" uid="uid://b665ty0od30el" path="res://scenes/insect_well.tscn" id="4_qq7xk"]
+[ext_resource type="PackedScene" uid="uid://dmtifp0303kxc" path="res://scenes/basket.tscn" id="5_h31fe"]
+[ext_resource type="PackedScene" uid="uid://b1syh2ou6n3j3" path="res://scenes/insect_unwell.tscn" id="5_mlier"]
+[ext_resource type="PackedScene" uid="uid://dsankpw4p8kmj" path="res://scenes/bucket.tscn" id="6_8bog1"]
+[ext_resource type="AudioStream" uid="uid://drdhndhruuixd" path="res://AssetBundle/Audio/鍚冮浂椋熷０ - 鏃ュ父楗.mp3" id="6_e22vv"]
+[ext_resource type="FontFile" uid="uid://qct6xvfqec2w" path="res://AssetBundle/Uranus_Pixel_11Px.ttf" id="7_bjbye"]
+[ext_resource type="PackedScene" uid="uid://c6mhxoeujdi8w" path="res://scene/inventoryui.tscn" id="11_sd5wm"]
+[ext_resource type="PackedScene" uid="uid://doieruyx0boiq" path="res://scene/tip_task/dialoue_ui.tscn" id="12_nucdb"]
+[ext_resource type="PackedScene" uid="uid://pq6lonep1iu2" path="res://scene/tip_task/tip.tscn" id="13_qboxv"]
+[ext_resource type="Resource" uid="uid://corcyiqwteasf" path="res://tres/part_3_tip.tres" id="14_xp084"]
+[ext_resource type="PackedScene" uid="uid://b5iguvqnyhmo5" path="res://scene/before_tip_talk.tscn" id="15_4iuf3"]
+[ext_resource type="Script" uid="uid://dk13n1o2pxegf" path="res://Scripts/dialog/dialogue_group.gd" id="16_axee0"]
+[ext_resource type="PackedScene" uid="uid://c8egny0ic0j4r" path="res://scene/none_scene_talkable.tscn" id="17_34rwq"]
+[ext_resource type="Resource" uid="uid://017g8ct248my" path="res://tres/insect_eat_leaves_2.tres" id="17_mwyve"]
+[ext_resource type="Script" uid="uid://chp4p6em5nj7q" path="res://Scripts/none_scene_talkable_chushi.gd" id="18_6ttbm"]
+[ext_resource type="Script" uid="uid://bo8hki4ei0gpf" path="res://Scripts/dialog/dialogue.gd" id="19_l4app"]
+[ext_resource type="Texture2D" uid="uid://6qaxqsirr38y" path="res://asset/sprites/muxiaojiang.png" id="20_yj4n5"]
+[ext_resource type="Texture2D" uid="uid://cw7ocsgk3agq6" path="res://asset/sprites/songyinxing.png" id="21_0v6f0"]
+[ext_resource type="Texture2D" uid="uid://bg7ajyw1yu6ou" path="res://asset/sprites/muxiaojiang_gaoxin.png" id="23_riiqc"]
+
+[sub_resource type="Curve2D" id="Curve2D_mcrdu"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -329, -491, 0, 0, 0, 0, -110, -564, 0, 0, 0, 0, -7.31438, -305.869, 0, 0, 0, 0, 74, -544, 0, 0, 0, 0, 181, -515, 0, 0, 0, 0, 192.392, -358.451, 0, 0, 0, 0, 75.1731, -164.374, 0, 0, 0, 0, 365, -441, 0, 0, 0, 0, 372.996, -324.989, 0, 0, 0, 0, 135.953, -77.3747, 0, 0, 0, 0, 478, -312, 0, 0, 0, 0, 497, -219, 0, 0, 0, 0, 510, -151, 0, 0, 0, 0, 158.529, 30.6579, 0, 0, 0, 0, 452.879, 8.669, 0, 0, 0, 0, 518, 131, 0, 0, 0, 0, 499, 211, 0, 0, 0, 0, 290.509, 138.691, 0, 0, 0, 0, 458, 295, 0, 0, 0, 0, 313.953, 230.471, 0, 0, 0, 0, 185.446, 554.569, 0, 0, 0, 0, 166.343, 263.932, 0, 0, 0, 0, 6, 567, 0, 0, 0, 0, -37.7045, 385.349, 0, 0, 0, 0, 80.3828, 172.152, 0, 0, 0, 0, -120.192, 271.58, 0, 0, 0, 0, -144.504, 603.327, 0, 0, 0, 0, -404.991, 478.085, 0, 0, 0, 0, -454.483, 368.141, 0, 0, 0, 0, -178.367, 234.295, 0, 0, 0, 0, -443, 229, 0, 0, 0, 0, -466, 161, 0, 0, 0, 0, -153.187, 144.427, 0, 0, 0, 0, -528.288, 75.5919, 0, 0, 0, 0, -451.01, -30.5287, 0, 0, 0, 0, -511, -169, 0, 0, 0, 0, -327.713, -123.265, 0, 0, 0, 0, -345.947, -34.3529, 0, 0, 0, 0, -110.641, 66.0315, 0, 0, 0, 0, 10.9197, 12.4932, 0, 0, 0, 0, -371.996, -242.77, 0, 0, 0, 0, -73.3044, -123.265, 0, 0, 0, 0, -181.822, -274.55, 0, 0, 0, 0, -298.191, -283.88, 0, 0, 0, 0, -195.733, -360.363, 0, 0, 0, 0, -424.093, -324.989, 0, 0, 0, 0, -347, -459, 0, 0, 0, 0, -329, -491)
+}
+point_count = 48
+
+[sub_resource type="Curve2D" id="Curve2D_un32h"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -15, -259, 0, 0, 0, 0, 154, -285, 0, 0, 0, 0, 223, -147, 0, 0, 0, 0, 238, -51, 0, 0, 0, 0, 405, 5, 0, 0, 0, 0, 306, 191, 0, 0, 0, 0, 210, 316, 0, 0, 0, 0, 107, 136, 0, 0, 0, 0, 32, 273, 0, 0, 0, 0, -114, 187, 0, 0, 0, 0, -172, 39, 0, 0, 0, 0, -35, -60, 0, 0, 0, 0, -90, -201, 0, 0, 0, 0, -15, -259)
+}
+point_count = 14
+
+[sub_resource type="Resource" id="Resource_371qg"]
+script = ExtResource("19_l4app")
+name = "木小匠"
+content = "哇，我的蚕你们没事吧"
+avatar = ExtResource("20_yj4n5")
+
+[sub_resource type="Resource" id="Resource_c5kxe"]
+script = ExtResource("19_l4app")
+name = "宋应星"
+content = "昔年我在室中养蚕，见病蚕头胸泛黄、生长迟缓，便得速移他匾。"
+avatar = ExtResource("21_0v6f0")
+
+[sub_resource type="Resource" id="Resource_hn123"]
+script = ExtResource("19_l4app")
+name = "宋应星"
+content = "这火候之道，恰似辨蚕——凡身泛褐斑、拒食蜷缩者，定要早察早弃，免得祸及全群。"
+avatar = ExtResource("21_0v6f0")
+
+[sub_resource type="Resource" id="Resource_ce2tc"]
+script = ExtResource("19_l4app")
+name = "小木匠"
+content = "你看这些蚕，虽然身体虚弱却还在努力吃桑叶，现在却将它们丢弃，唉——"
+avatar = ExtResource("20_yj4n5")
+
+[sub_resource type="Resource" id="Resource_440y5"]
+script = ExtResource("19_l4app")
+name = "宋应星"
+content = "此言差矣！昔者神农尝百草，知取舍方能存根本。"
+avatar = ExtResource("21_0v6f0")
+
+[sub_resource type="Resource" id="Resource_ghp15"]
+script = ExtResource("19_l4app")
+name = "小木匠"
+content = "但是这些蚕尚且还能蠕动……"
+avatar = ExtResource("20_yj4n5")
+
+[sub_resource type="Resource" id="Resource_bigwu"]
+script = ExtResource("19_l4app")
+name = "宋应星"
+content = "岂不闻“蚕欲老，箔头明”之谚？昔有养蚕人怜病蚕，致满箔皆染僵病，终岁无丝可缫。今效《淮南子》所训“削株掘根，无与祸邻”，乃存十分雪白之根本。
+"
+avatar = ExtResource("21_0v6f0")
+
+[sub_resource type="Resource" id="Resource_iorb5"]
+script = ExtResource("19_l4app")
+name = "宋应星"
+content = "需注意病蚕会藏匿于桑叶下"
+avatar = ExtResource("21_0v6f0")
+
+[sub_resource type="Resource" id="Resource_mw2pc"]
+script = ExtResource("19_l4app")
+name = "木小匠"
+content = "先生说的是！之前读《陈旉农书》，有“蚕事禁忌”篇说“务在除其病苗”，后生愚钝，今日方悟......"
+avatar = ExtResource("23_riiqc")
+
+[sub_resource type="Resource" id="Resource_52rp0"]
+script = ExtResource("16_axee0")
+dialogue_list = Array[ExtResource("19_l4app")]([SubResource("Resource_371qg"), SubResource("Resource_c5kxe"), SubResource("Resource_hn123"), SubResource("Resource_ce2tc"), SubResource("Resource_440y5"), SubResource("Resource_ghp15"), SubResource("Resource_bigwu"), SubResource("Resource_iorb5"), SubResource("Resource_mw2pc")])
+
+[sub_resource type="Resource" id="Resource_6ryv4"]
+script = ExtResource("19_l4app")
+name = "木小匠"
+content = "我的蚕呜呜呜，是我没给你们养好，我对不起你们呀"
+avatar = ExtResource("20_yj4n5")
+
+[sub_resource type="Resource" id="Resource_vqspm"]
+script = ExtResource("19_l4app")
+name = "宋应星"
+content = "哎......"
+avatar = ExtResource("21_0v6f0")
+
+[sub_resource type="Resource" id="Resource_wublp"]
+script = ExtResource("16_axee0")
+dialogue_list = Array[ExtResource("19_l4app")]([SubResource("Resource_6ryv4"), SubResource("Resource_vqspm")])
+
+[node name="insect_eat_leaves" type="Node2D"]
+script = ExtResource("1_rx62y")
+bad_leaf = ExtResource("2_33q2o")
+well_leaf = ExtResource("3_8itob")
+insect_well = ExtResource("4_qq7xk")
+insect_unwell = ExtResource("5_mlier")
+bucket_scene = ExtResource("6_8bog1")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1076.0
+offset_top = -617.0
+offset_right = 236.0
+offset_bottom = 119.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("4_mk3u1")
+
+[node name="basket" parent="." instance=ExtResource("5_h31fe")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(3, 0)
+zoom = Vector2(0.395, 0.395)
+
+[node name="Path2D" type="Path2D" parent="Camera2D"]
+position = Vector2(35.4239, -26.0676)
+scale = Vector2(1.15169, 1.04598)
+curve = SubResource("Curve2D_mcrdu")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Camera2D/Path2D"]
+position = Vector2(-329, -491)
+rotation = -0.321751
+
+[node name="Path2D2" type="Path2D" parent="Camera2D"]
+curve = SubResource("Curve2D_un32h")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Camera2D/Path2D2"]
+position = Vector2(-15, -259)
+rotation = -0.152649
+
+[node name="eat" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_e22vv")
+volume_db = -30.0
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = -789.0
+offset_top = 712.0
+offset_right = -601.0
+offset_bottom = 837.0
+theme_override_fonts/font = ExtResource("7_bjbye")
+theme_override_font_sizes/font_size = 75
+
+[node name="inventoryui" parent="." instance=ExtResource("11_sd5wm")]
+follow_viewport_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(-1990.93, 0)
+scale = Vector2(2.17, 2.17)
+transform = Transform2D(2.17, 0, 0, 2.17, -1990.93, 0)
+follow_viewport_enabled = true
+
+[node name="dialoue_ui" parent="CanvasLayer" instance=ExtResource("12_nucdb")]
+offset_left = 448.816
+offset_top = -167.742
+offset_right = 448.816
+offset_bottom = -167.742
+scale = Vector2(0.815, 0.815)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+scale = Vector2(2.43, 2.43)
+transform = Transform2D(2.43, 0, 0, 2.43, 0, 0)
+follow_viewport_enabled = true
+
+[node name="Control" parent="CanvasLayer2" instance=ExtResource("13_qboxv")]
+offset_left = -582.716
+offset_top = -330.041
+offset_right = -582.716
+offset_bottom = -330.041
+tip_text = ExtResource("14_xp084")
+interact_change_time = {
+3: "3_mubian"
+}
+take_change_time = {
+1: "3_sangye"
+}
+insert_talk = {
+5: "background3.2"
+}
+tip_name = "part_3"
+
+[node name="before_tip_talk" parent="." instance=ExtResource("15_4iuf3")]
+position = Vector2(-458, 85)
+dialog_groups = Array[ExtResource("16_axee0")]([null, null, ExtResource("17_mwyve"), null, null, null])
+
+[node name="bk_talk" parent="." groups=["talk_item"] instance=ExtResource("17_34rwq")]
+script = ExtResource("18_6ttbm")
+dialog_groups = Array[ExtResource("16_axee0")]([SubResource("Resource_52rp0")])
+talk_name = "background3.1"
+
+[node name="Timer" type="Timer" parent="bk_talk"]
+wait_time = 0.5
+
+[node name="bk_talk2" parent="." groups=["talk_item"] instance=ExtResource("17_34rwq")]
+dialog_groups = Array[ExtResource("16_axee0")]([SubResource("Resource_wublp")])
+talk_name = "background3.2"
+
+[connection signal="start_talk" from="CanvasLayer2/Control" to="." method="_on_control_start_talk"]
+[connection signal="talk_before_next_tip" from="CanvasLayer2/Control" to="." method="_on_control_talk_before_next_tip"]

@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgk58bkdd4oey"]
+
+[ext_resource type="Script" uid="uid://c6np6xmwwgkkh" path="res://Scripts/item_take/game_inventory_slot.gd" id="1_vtcx8"]
+[ext_resource type="Script" uid="uid://cfm03vsiq720" path="res://Scripts/item_take/draggableitem.gd" id="2_4ytn6"]
+
+[node name="daoju_slot" type="TextureRect"]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 4
+expand_mode = 1
+script = ExtResource("1_vtcx8")
+
+[node name="Highlight" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.525101, 0.525101, 0.525101, 1)
+
+[node name="item" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+expand_mode = 1
+script = ExtResource("2_4ytn6")

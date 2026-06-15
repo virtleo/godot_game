@@ -1,0 +1,623 @@
+[gd_scene load_steps=34 format=3 uid="uid://5rdgt5ibeomf"]
+
+[ext_resource type="Script" uid="uid://b8fbarwwxnw5i" path="res://preface/script/序章.gd" id="1_d7sjb"]
+[ext_resource type="Texture2D" uid="uid://1tjhs3i0sdij" path="res://preface/assets/书房.jpg" id="2_v8ba8"]
+[ext_resource type="Texture2D" uid="uid://cmpql5xk7al3a" path="res://preface/assets/bejing.png" id="3_gopsu"]
+[ext_resource type="Texture2D" uid="uid://8qy4x123njv8" path="res://preface/assets/book.png" id="3_qccfx"]
+[ext_resource type="Texture2D" uid="uid://bfpxscay66vh7" path="res://preface/assets/木小匠没拿书.png" id="3_v8ba8"]
+[ext_resource type="Texture2D" uid="uid://bk5ik53lawpl4" path="res://preface/assets/renwukuang.png" id="4_qccfx"]
+[ext_resource type="StyleBox" uid="uid://c0h7m1u5l6xu0" path="res://preface/tres/对话框背景.tres" id="6_y70kd"]
+[ext_resource type="Texture2D" uid="uid://byvt2yib3cf37" path="res://preface/assets/duihuan_kuang.png" id="7_ood3n"]
+[ext_resource type="Texture2D" uid="uid://dsblum0g22djv" path="res://preface/assets/木小匠现代头像.png" id="8_gopsu"]
+[ext_resource type="FontFile" uid="uid://2j8p1walwr3v" path="res://preface/assets/俐方体11号（Cubic11）.ttf" id="8_xobx0"]
+[ext_resource type="AudioStream" uid="uid://bd01yxekwrflh" path="res://preface/assets/点击音效.wav" id="10_72adi"]
+[ext_resource type="FontFile" uid="uid://b57648n77b6yb" path="res://asset/fonts/Uranus_Pixel_11Px(1).ttf" id="11_vnr4b"]
+[ext_resource type="AudioStream" uid="uid://bibtpcqipagl5" path="res://preface/assets/背景音乐.mp3" id="12_vnr4b"]
+
+[sub_resource type="Animation" id="Animation_snma7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_d7sjb"]
+resource_name = "looking_for"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 3.4822),
+"update": 0,
+"values": [Vector2(450, 400), Vector2(480, 400)]
+}
+
+[sub_resource type="Animation" id="Animation_qsfyv"]
+resource_name = "walk_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(1, 3.13834),
+"update": 0,
+"values": [Vector2(198, 430), Vector2(450, 430)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7revn"]
+_data = {
+&"RESET": SubResource("Animation_snma7"),
+&"looking_for": SubResource("Animation_d7sjb"),
+&"walk_animation": SubResource("Animation_qsfyv")
+}
+
+[sub_resource type="GDScript" id="GDScript_d7sjb"]
+script/source = "extends CanvasLayer
+
+# 配置项：设计分辨率（必须与编辑器设置一致）
+const DESIGN_RESOLUTION := Vector2(1152, 648)
+
+# 导出所有UI节点（在编辑器中拖入）
+@export var dialog_bg: Control
+@export var dialog_text: Label
+@export var character_name: Label
+@export var character_avatar: TextureRect
+
+func _ready():
+	# 初始化适配
+	_adapt_to_resolution()
+	# 监听窗口变化
+	get_viewport().size_changed.connect(_adapt_to_resolution)
+
+# 分辨率适配核心方法
+func _adapt_to_resolution():
+	# 明确声明变量类型
+	var current_res: Vector2 = get_viewport().get_visible_rect().size
+	var scale_factor: Vector2 = current_res / DESIGN_RESOLUTION
+	
+	# 安全缩放所有节点
+	_scale_node(dialog_bg, scale_factor)
+	_scale_node(dialog_text, scale_factor)
+	_scale_node(character_name, scale_factor)
+	_scale_node(character_avatar, scale_factor)
+
+# 类型安全的节点缩放方法
+func _scale_node(node: Control, scale: Vector2) -> void:
+	if not is_instance_valid(node):
+		push_warning(\"节点无效: \", node)
+		return
+	
+	# 应用缩放（保留原始比例）
+	node.position = Vector2(
+		node.position.x * scale.x,
+		node.position.y * scale.y
+	)
+	node.size = Vector2(
+		node.size.x * scale.x,
+		node.size.y * scale.y
+	)
+	
+	# 字体缩放（可选）
+	if node is Label:
+		var font := node.get_theme_default_font()
+		if font:
+			var new_size := int(node.get_theme_font_size(\"font_size\") * scale.x)
+			node.add_theme_font_size_override(\"font_size\", new_size)
+
+# === 调试命令 ===
+# 在游戏运行时按F8输入：
+# get_node(\"/root/DialogUI\")._adapt_to_resolution()
+"
+
+[sub_resource type="GDScript" id="GDScript_gopsu"]
+
+[sub_resource type="Animation" id="Animation_ybl4b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraAnimationPlayer/MainCamera:zoom")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraAnimationPlayer/MainCamera:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(644, 364)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraAnimationPlayer/MainCamera:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_eqy72"]
+resource_name = "back_camera"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraAnimationPlayer/MainCamera:zoom")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 2.2974),
+"update": 0,
+"values": [Vector2(4.5, 4.5), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraAnimationPlayer/MainCamera:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 2.2974),
+"update": 0,
+"values": [Vector2(635, 405), Vector2(634, 384)]
+}
+
+[sub_resource type="Animation" id="Animation_8xdfu"]
+resource_name = "body"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraAnimationPlayer/MainCamera:zoom")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.98),
+"transitions": PackedFloat32Array(0.933032, 1.07177),
+"update": 0,
+"values": [Vector2(6.5, 6.5), Vector2(2.5, 2.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraAnimationPlayer/MainCamera:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0133333, 0.98),
+"transitions": PackedFloat32Array(1.10957, 1.03527),
+"update": 0,
+"values": [Vector2(470, 450), Vector2(450, 416)]
+}
+
+[sub_resource type="Animation" id="Animation_w20h0"]
+resource_name = "book_closesese"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraAnimationPlayer/MainCamera:zoom")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 2.46229),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(7, 7)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraAnimationPlayer/MainCamera:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 2.54912),
+"update": 0,
+"values": [Vector2(637, 416), Vector2(490, 450)]
+}
+
+[sub_resource type="Animation" id="Animation_3mokj"]
+resource_name = "book_closeup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraAnimationPlayer/MainCamera:zoom")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 2.46229),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(4.5, 4.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraAnimationPlayer/MainCamera:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 2.54912),
+"update": 0,
+"values": [Vector2(637, 416), Vector2(669, 416)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CameraAnimationPlayer/MainCamera:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 2.37841),
+"update": 0,
+"values": [0.0, 0.523599]
+}
+
+[sub_resource type="Animation" id="Animation_vgn0n"]
+resource_name = "eyes"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraAnimationPlayer/MainCamera:zoom")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.02, 2),
+"transitions": PackedFloat32Array(0.732042, 0.784584),
+"update": 0,
+"values": [Vector2(7, 7), Vector2(9, 9)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CameraAnimationPlayer/MainCamera:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333, 2),
+"transitions": PackedFloat32Array(1.10957, 1.51572),
+"update": 0,
+"values": [Vector2(490, 450), Vector2(469, 370)]
+}
+
+[sub_resource type="Animation" id="Animation_ifm7e"]
+resource_name = "reset_camera"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CameraAnimationPlayer/MainCamera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1.10957, 1.51572, 1),
+"update": 0,
+"values": [Vector2(450, 416), Vector2(669, 416), Vector2(420, 416)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("CameraAnimationPlayer/MainCamera:zoom")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 2.14355),
+"update": 0,
+"values": [Vector2(4.5, 4.5), Vector2(1.3, 1.3)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vgn0n"]
+_data = {
+&"RESET": SubResource("Animation_ybl4b"),
+&"back_camera": SubResource("Animation_eqy72"),
+&"body": SubResource("Animation_8xdfu"),
+&"book_closesese": SubResource("Animation_w20h0"),
+&"book_closeup": SubResource("Animation_3mokj"),
+&"eyes": SubResource("Animation_vgn0n"),
+&"reset_camera": SubResource("Animation_ifm7e")
+}
+
+[sub_resource type="Animation" id="Animation_7revn"]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../木小匠:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../木小匠:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-214, -248)]
+}
+
+[sub_resource type="Animation" id="Animation_trwlt"]
+resource_name = "fade_out"
+
+[sub_resource type="Animation" id="Animation_2f0g6"]
+resource_name = "淡入"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vb0o8"]
+resource_name = "淡入_begin"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1.41421, 1.8025),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nnq8a"]
+resource_name = "淡出"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1.86607, 2.46229),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nnq8a"]
+_data = {
+&"RESET": SubResource("Animation_7revn"),
+&"fade_out": SubResource("Animation_trwlt"),
+&"淡入": SubResource("Animation_2f0g6"),
+&"淡入_begin": SubResource("Animation_vb0o8"),
+&"淡出": SubResource("Animation_nnq8a")
+}
+
+[node name="序章" type="Node2D"]
+script = ExtResource("1_d7sjb")
+
+[node name="书房背景" type="Sprite2D" parent="."]
+position = Vector2(645, 371)
+scale = Vector2(0.791209, 0.786765)
+texture = ExtResource("2_v8ba8")
+
+[node name="天工开物" type="Sprite2D" parent="."]
+position = Vector2(628, 346)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("3_qccfx")
+
+[node name="木小匠" type="Sprite2D" parent="."]
+position = Vector2(-214, -248)
+scale = Vector2(1.376, 1.243)
+texture = ExtResource("3_v8ba8")
+
+[node name="木小匠动画" type="AnimationPlayer" parent="木小匠"]
+libraries = {
+&"": SubResource("AnimationLibrary_7revn")
+}
+speed_scale = 0.5
+
+[node name="对话框UI" type="CanvasLayer" parent="."]
+script = SubResource("GDScript_d7sjb")
+
+[node name="Control" type="Control" parent="对话框UI"]
+layout_mode = 3
+anchor_left = -0.177
+anchor_top = -0.04
+anchor_right = -0.018
+anchor_bottom = -0.04
+offset_left = 128.904
+offset_top = -17.08
+offset_right = -14.264
+offset_bottom = 22.92
+
+[node name="tips" type="Button" parent="对话框UI/Control"]
+layout_mode = 0
+offset_left = 1026.0
+offset_top = 46.0
+offset_right = 1229.0
+offset_bottom = 77.0
+theme_override_colors/font_disabled_color = Color(0.925451, 0.857851, 0.965631, 1)
+theme_override_fonts/font = ExtResource("8_xobx0")
+theme_override_font_sizes/font_size = 15
+text = "点击鼠标进行下一个对话"
+
+[node name="角色背景" type="TextureRect" parent="对话框UI/Control"]
+modulate = Color(1, 1, 1, 0.847059)
+layout_mode = 0
+offset_left = 103.0
+offset_top = 498.0
+offset_right = 299.0
+offset_bottom = 680.0
+texture = ExtResource("3_gopsu")
+expand_mode = 1
+
+[node name="角色框" type="TextureRect" parent="对话框UI/Control"]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 472.0
+offset_right = 327.0
+offset_bottom = 713.0
+texture = ExtResource("4_qccfx")
+
+[node name="角色头像" type="TextureRect" parent="对话框UI/Control"]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 504.0
+offset_right = 328.0
+offset_bottom = 674.0
+texture = ExtResource("8_gopsu")
+expand_mode = 2
+
+[node name="对话框背景" type="TextureRect" parent="对话框UI/Control"]
+layout_mode = 0
+offset_left = 289.0
+offset_top = 481.0
+offset_right = 1215.0
+offset_bottom = 699.0
+texture = ExtResource("7_ood3n")
+expand_mode = 2
+
+[node name="对话框" type="Panel" parent="对话框UI/Control"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 273.0
+offset_top = 467.0
+offset_right = 1154.0
+offset_bottom = 636.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = ExtResource("6_y70kd")
+script = SubResource("GDScript_gopsu")
+
+[node name="对话内容" type="Label" parent="对话框UI/Control/对话框"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 69.0
+offset_right = 217.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_vnr4b")
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 2
+
+[node name="角色名" type="Label" parent="对话框UI/Control/对话框"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 7.0
+offset_right = 76.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("8_xobx0")
+theme_override_font_sizes/font_size = 36
+text = "木小匠"
+
+[node name="CameraAnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_vgn0n")
+}
+
+[node name="MainCamera" type="Camera2D" parent="CameraAnimationPlayer"]
+position = Vector2(644, 364)
+
+[node name="背景音乐" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_vnr4b")
+
+[node name="点击音效" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_72adi")
+
+[node name="打字音效" type="AudioStreamPlayer" parent="."]
+
+[node name="转场遮罩" type="ColorRect" parent="."]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -15.0
+offset_right = 1261.0
+offset_bottom = 750.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="转场动画" type="AnimationPlayer" parent="转场遮罩"]
+libraries = {
+&"": SubResource("AnimationLibrary_nnq8a")
+}
+speed_scale = 0.107
+
+[node name="OpeningText" type="Label" parent="."]
+offset_left = 242.0
+offset_top = 290.0
+offset_right = 977.0
+offset_bottom = 332.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.982343, 0.982342, 0.982342, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_xobx0")
+theme_override_font_sizes/font_size = 36
+text = "."

@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6mhxoeujdi8w"]
+
+[ext_resource type="Script" uid="uid://dwo7gifebhpvd" path="res://Scripts/inventoryui.gd" id="1_nsoca"]
+[ext_resource type="PackedScene" uid="uid://cgk58bkdd4oey" path="res://scene/daoju_slot.tscn" id="2_ob5jb"]
+
+[node name="inventoryui" type="CanvasLayer"]
+script = ExtResource("1_nsoca")
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(4.46, 3.691)
+pivot_offset = Vector2(20.5, -217.9)
+mouse_filter = 2
+
+[node name="SlotsContainer" type="GridContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.142857
+offset_right = -0.142857
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 1
+
+[node name="0" parent="Panel/SlotsContainer" instance=ExtResource("2_ob5jb")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

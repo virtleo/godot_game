@@ -1,0 +1,90 @@
+[gd_scene load_steps=7 format=3 uid="uid://g8b4pdpkgav3"]
+
+[ext_resource type="Script" uid="uid://b0db2epkn6prp" path="res://Scripts/cut_leaves.gd" id="1_vnvrf"]
+[ext_resource type="Texture2D" uid="uid://c8vg57eq0nilj" path="res://AssetBundle/好桑叶/砧板切好的桑叶.png" id="3_l0nqo"]
+[ext_resource type="Texture2D" uid="uid://u6fru20o1ayw" path="res://AssetBundle/好桑叶/完整桑叶.png" id="3_ooglu"]
+[ext_resource type="FontFile" uid="uid://qct6xvfqec2w" path="res://AssetBundle/Uranus_Pixel_11Px.ttf" id="5_spggc"]
+
+[sub_resource type="Resource" id="Resource_41elq"]
+metadata/__load_path__ = "res://AssetBundle/Sprites/切叶子砧板.png"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ge7k"]
+radius = 219.057
+
+[node name="cut_leaves" type="Node2D"]
+
+[node name="background" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1512.0
+offset_top = -846.0
+offset_right = -200.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.3, 2.3)
+texture = SubResource("Resource_41elq")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(3, 0)
+zoom = Vector2(0.395, 0.395)
+
+[node name="caiban" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1512.0
+offset_top = -846.0
+offset_right = -200.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("3_l0nqo")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+offset_left = -881.0
+offset_top = -529.0
+offset_right = 379.0
+offset_bottom = 354.0
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("3_ooglu")
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("1_vnvrf")
+
+[node name="ColorRect" type="ColorRect" parent="Area2D"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 960.0
+offset_top = -231.0
+offset_right = 1000.0
+offset_bottom = -191.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(11.39, 11.39)
+color = Color(0.337255, 0.85098, 0.203922, 0.486275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1180, 0)
+shape = SubResource("CircleShape2D_1ge7k")
+
+[node name="Label" type="Label" parent="Area2D"]
+offset_left = 980.0
+offset_top = -95.0
+offset_right = 1482.0
+offset_bottom = 408.0
+theme_override_fonts/font = ExtResource("5_spggc")
+theme_override_font_sizes/font_size = 200
+text = "切菜
+"
+
+[connection signal="input_event" from="Area2D" to="." method="_input_event"]

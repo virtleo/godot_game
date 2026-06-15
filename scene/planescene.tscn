@@ -1,0 +1,181 @@
+[gd_scene load_steps=27 format=3 uid="uid://ddr0kdmqq5wh5"]
+
+[ext_resource type="Script" uid="uid://bourab655i851" path="res://Scripts/map.gd" id="1_wmnwj"]
+[ext_resource type="Script" uid="uid://bxodm4egx804k" path="res://Scripts/planescene.gd" id="1_y3gnh"]
+[ext_resource type="Texture2D" uid="uid://dui3y44e3vcm3" path="res://asset/sprites/木匾.png" id="2_auaty"]
+[ext_resource type="PackedScene" uid="uid://c6mhxoeujdi8w" path="res://scene/inventoryui.tscn" id="4_o5xg5"]
+[ext_resource type="Texture2D" uid="uid://be4vsmh7onvkm" path="res://asset/sprites/part_1/mubian_can_paper.png" id="4_qqjpn"]
+[ext_resource type="Texture2D" uid="uid://d2i03syb2vlw4" path="res://asset/sprites/part_1/mubian_can_bu.png" id="5_2owg8"]
+[ext_resource type="PackedScene" uid="uid://chjpm2efqbjdx" path="res://scene/button.tscn" id="5_rsymd"]
+[ext_resource type="PackedScene" uid="uid://lagjjakh4mad" path="res://scene/can_place_area.tscn" id="6_d2yfw"]
+[ext_resource type="PackedScene" uid="uid://pq6lonep1iu2" path="res://scene/tip_task/tip.tscn" id="7_oi4nx"]
+[ext_resource type="Resource" uid="uid://dvjdns4hv76le" path="res://tres/part_1_tip.tres" id="9_bt8j2"]
+[ext_resource type="Script" uid="uid://c0y6xtgdvtg1a" path="res://Scripts/part1/fang_bu.gd" id="10_cyirr"]
+[ext_resource type="PackedScene" uid="uid://c8egny0ic0j4r" path="res://scene/none_scene_talkable.tscn" id="11_angbg"]
+[ext_resource type="Script" uid="uid://dk13n1o2pxegf" path="res://Scripts/dialog/dialogue_group.gd" id="12_ixse4"]
+[ext_resource type="Script" uid="uid://bo8hki4ei0gpf" path="res://Scripts/dialog/dialogue.gd" id="13_fyvp6"]
+[ext_resource type="Texture2D" uid="uid://cw7ocsgk3agq6" path="res://asset/sprites/songyinxing.png" id="14_66wpc"]
+[ext_resource type="PackedScene" uid="uid://doieruyx0boiq" path="res://scene/tip_task/dialoue_ui.tscn" id="15_vnm8a"]
+[ext_resource type="PackedScene" uid="uid://b5iguvqnyhmo5" path="res://scene/before_tip_talk.tscn" id="16_cil85"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4rnpi"]
+distance = 808.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0vh2"]
+atlas = ExtResource("2_auaty")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7i6l"]
+atlas = ExtResource("5_2owg8")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nu2oe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0vh2")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_qqjpn")
+}],
+"loop": true,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7i6l")
+}],
+"loop": true,
+"name": &"3",
+"speed": 5.0
+}]
+
+[sub_resource type="Resource" id="Resource_nwj86"]
+script = ExtResource("13_fyvp6")
+name = "宋应星"
+content = "保温催种后，且静候旬日，待其自化。"
+avatar = ExtResource("14_66wpc")
+
+[sub_resource type="Resource" id="Resource_fysof"]
+script = ExtResource("12_ixse4")
+dialogue_list = Array[ExtResource("13_fyvp6")]([SubResource("Resource_nwj86")])
+
+[sub_resource type="Resource" id="Resource_vtem7"]
+script = ExtResource("13_fyvp6")
+name = "宋应星"
+content = "一般来说，蚕种需要浴洗处理……看来这批蚕相当优质，不错！"
+avatar = ExtResource("14_66wpc")
+
+[sub_resource type="Resource" id="Resource_bj8w4"]
+script = ExtResource("13_fyvp6")
+name = "宋应星"
+content = "棉被孔隙存温层，既阻冷气侵扰，又允蚕卵呼吸。诸君但循\"三日一翻被，五日察卵色\"之诀，则\"旬日之间，必见新蚁破茧生辉\"。"
+avatar = ExtResource("14_66wpc")
+
+[sub_resource type="Resource" id="Resource_p2vga"]
+script = ExtResource("12_ixse4")
+dialogue_list = Array[ExtResource("13_fyvp6")]([SubResource("Resource_vtem7"), SubResource("Resource_bj8w4")])
+
+[node name="Planescene" type="Node2D"]
+script = ExtResource("1_y3gnh")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.63, 0.63)
+
+[node name="map" type="StaticBody2D" parent="."]
+script = ExtResource("1_wmnwj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map"]
+position = Vector2(-1345, 105)
+rotation = 1.5708
+shape = SubResource("WorldBoundaryShape2D_4rnpi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="map"]
+sprite_frames = SubResource("SpriteFrames_nu2oe")
+animation = &"2"
+autoplay = "1"
+
+[node name="inventoryui" parent="." instance=ExtResource("4_o5xg5")]
+offset = Vector2(0, -226.025)
+transform = Transform2D(1, 0, 0, 1, 0, -226.025)
+follow_viewport_enabled = true
+
+[node name="Button" parent="." instance=ExtResource("5_rsymd")]
+offset_left = -503.0
+offset_top = -518.0
+offset_right = -463.0
+offset_bottom = -487.0
+scale = Vector2(2.585, 2.585)
+path = "res://scene/main_game/part_1/part_1.tscn"
+entry_point = "mubian_location"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+scale = Vector2(1.485, 1.485)
+transform = Transform2D(1.485, 0, 0, 1.485, 0, 0)
+follow_viewport_enabled = true
+
+[node name="Control" parent="CanvasLayer2" instance=ExtResource("7_oi4nx")]
+offset_left = -585.859
+offset_top = -342.761
+offset_right = -585.859
+offset_bottom = -342.761
+mouse_filter = 2
+tip_text = ExtResource("9_bt8j2")
+take_change_time = {
+3: "1_bu"
+}
+insert_talk = {
+5: "background1.2"
+}
+tip_name = "part_1"
+
+[node name="can_paper_place" parent="." instance=ExtResource("6_d2yfw")]
+offset_left = -443.0
+offset_top = -437.0
+offset_right = 28.0
+offset_bottom = 204.0
+scale = Vector2(1.98505, 1.26944)
+accepted_type = "can_paper"
+self_name = "can_paper_place"
+
+[node name="fang_bu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -425.0
+offset_top = -451.0
+offset_right = -385.0
+offset_bottom = -411.0
+scale = Vector2(21.315, 21.315)
+mouse_filter = 2
+script = ExtResource("10_cyirr")
+accepted_type = "1_bu"
+self_name = "1_bu_place"
+
+[node name="bk_talk2" parent="." groups=["talk_item"] instance=ExtResource("11_angbg")]
+dialog_groups = Array[ExtResource("12_ixse4")]([SubResource("Resource_fysof")])
+talk_name = "background1.2"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(-924.865, 136.25)
+transform = Transform2D(1, 0, 0, 1, -924.865, 136.25)
+follow_viewport_enabled = true
+
+[node name="dialoue_ui" parent="CanvasLayer" instance=ExtResource("15_vnm8a")]
+offset_left = 343.747
+offset_top = -312.903
+offset_right = 343.747
+offset_bottom = -312.903
+
+[node name="before_tip_talk" parent="." instance=ExtResource("16_cil85")]
+dialog_groups = Array[ExtResource("12_ixse4")]([null, null, SubResource("Resource_p2vga"), null, null, null])
+
+[connection signal="start_talk" from="CanvasLayer2/Control" to="." method="_on_control_start_talk"]
+[connection signal="talk_before_next_tip" from="CanvasLayer2/Control" to="." method="_on_control_talk_before_next_tip"]
+[connection signal="change_sprite" from="can_paper_place" to="." method="_on_control_change_sprite"]
+[connection signal="change_sprite" from="fang_bu" to="." method="_on_fang_bu_change_sprite"]

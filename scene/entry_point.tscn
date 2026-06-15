@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvjkfojajgj6j"]
+
+[ext_resource type="Script" uid="uid://b1xj1wplkelyx" path="res://Scripts/entry_point.gd" id="1_wcie4"]
+
+[node name="Marker2D" type="Marker2D"]
+script = ExtResource("1_wcie4")

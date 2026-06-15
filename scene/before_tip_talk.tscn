@@ -1,0 +1,21 @@
+[gd_scene load_steps=7 format=3 uid="uid://b5iguvqnyhmo5"]
+
+[ext_resource type="Script" uid="uid://bbprgcvyq2d84" path="res://Scripts/part1/before_tip_talk.gd" id="1_1lfs8"]
+[ext_resource type="Script" uid="uid://dk13n1o2pxegf" path="res://Scripts/dialog/dialogue_group.gd" id="2_ta046"]
+[ext_resource type="Script" uid="uid://bo8hki4ei0gpf" path="res://Scripts/dialog/dialogue.gd" id="3_rhavd"]
+[ext_resource type="Texture2D" uid="uid://wta2sofdapn1" path="res://asset/sprites/fake_asset/mxj.png" id="4_mi2e1"]
+
+[sub_resource type="Resource" id="Resource_8wnxr"]
+script = ExtResource("3_rhavd")
+name = "123"
+content = "123123"
+avatar = ExtResource("4_mi2e1")
+
+[sub_resource type="Resource" id="Resource_iwcs5"]
+script = ExtResource("2_ta046")
+dialogue_list = Array[ExtResource("3_rhavd")]([SubResource("Resource_8wnxr")])
+
+[node name="before_tip_talk" type="Node2D"]
+position = Vector2(-463, 87)
+script = ExtResource("1_1lfs8")
+dialog_groups = Array[ExtResource("2_ta046")]([null, SubResource("Resource_iwcs5"), null])

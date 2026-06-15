@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://cjixfis1k5b62"]
+
+[ext_resource type="Script" uid="uid://bisha2qlbfii6" path="res://scripts/main.gd" id="1_v0l8b"]
+[ext_resource type="PackedScene" uid="uid://b665ty0od30el" path="res://scenes/insect_well.tscn" id="2_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://chdpxi1wn4l6p" path="res://scenes/play.tscn" id="3_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://bdjr45u3dao5n" path="res://scenes/hud.tscn" id="4_brvut"]
+[ext_resource type="AudioStream" uid="uid://c2el7u50mmji5" path="res://AssetBundle/Audio/House In a Forest Loop.ogg" id="5_4j5ol"]
+[ext_resource type="AudioStream" uid="uid://gcy1t0j2tqhx" path="res://AssetBundle/Audio/gameover.wav" id="6_p1hux"]
+
+[sub_resource type="Curve2D" id="Curve2D_wp4xf"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 477, 4, 0, 0, 0, 0, 477, 716, 0, 0, 0, 0, 0, 715, 0, 0, 0, 0, 1, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node"]
+script = ExtResource("1_v0l8b")
+mob_scene = ExtResource("2_wp4xf")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.587638, 0.856559, 0.86227, 1)
+
+[node name="player" parent="." instance=ExtResource("3_wp4xf")]
+script = null
+
+[node name="mobtime" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="scoretime" type="Timer" parent="."]
+
+[node name="starttime" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="startposition" type="Marker2D" parent="."]
+position = Vector2(240, 450)
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_wp4xf")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+position = Vector2(1, 0)
+rotation = 0.00840316
+
+[node name="HUD" parent="." instance=ExtResource("4_brvut")]
+
+[node name="music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_4j5ol")
+
+[node name="death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_p1hux")
+
+[connection signal="timeout" from="mobtime" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="scoretime" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="starttime" to="." method="_on_start_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]

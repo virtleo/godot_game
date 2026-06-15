@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://c4p1m2hisugi0"]
+
+[ext_resource type="Script" uid="uid://cshj4r0xli00p" path="res://scripts/bad_leaves.gd" id="1_ueqn7"]
+[ext_resource type="Texture2D" uid="uid://cwnve1wml32l4" path="res://AssetBundle/Sprites/坏桑叶/1.png" id="2_4riew"]
+[ext_resource type="Texture2D" uid="uid://b7fouvwcqxfeg" path="res://AssetBundle/Sprites/坏桑叶/2.png" id="3_v8p7j"]
+[ext_resource type="Texture2D" uid="uid://cysdam33fgg0e" path="res://AssetBundle/Sprites/坏桑叶/4.png" id="4_f48s3"]
+[ext_resource type="Texture2D" uid="uid://da63dlaroo4rm" path="res://AssetBundle/Sprites/坏桑叶/5.png" id="5_hdmks"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7fxq"]
+atlas = ExtResource("2_4riew")
+region = Rect2(154, 36, 190, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7iuw4"]
+atlas = ExtResource("3_v8p7j")
+region = Rect2(161, 92, 170, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwpi8"]
+atlas = ExtResource("4_f48s3")
+region = Rect2(140, 80, 220, 280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyvj1"]
+atlas = ExtResource("5_hdmks")
+region = Rect2(171, 108, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1t4nk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e7fxq")
+}],
+"loop": true,
+"name": &"bad1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iuw4")
+}],
+"loop": true,
+"name": &"bad2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwpi8")
+}],
+"loop": true,
+"name": &"bad3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xyvj1")
+}],
+"loop": true,
+"name": &"bad4",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_svr6e"]
+radius = 141.887
+height = 528.748
+
+[node name="bad_leaf" type="CharacterBody2D"]
+z_index = 3
+script = ExtResource("1_ueqn7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(27.5, -5.99999)
+scale = Vector2(0.777273, 0.885714)
+sprite_frames = SubResource("SpriteFrames_1t4nk")
+animation = &"bad3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(25, -5)
+scale = Vector2(0.521541, 0.491728)
+shape = SubResource("CapsuleShape2D_svr6e")

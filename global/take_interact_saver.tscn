@@ -1,0 +1,45 @@
+[gd_scene load_steps=2 format=3 uid="uid://b4gydgbf4epl0"]
+
+[ext_resource type="Script" uid="uid://4t1w4f6jvfch" path="res://Scripts/take_interact_saver.gd" id="1_dpsrv"]
+
+[node name="TakeInteractSaver" type="Node"]
+script = ExtResource("1_dpsrv")
+can_interact = {
+"1_box": false,
+"1_mubian": false,
+"2_mubian": false,
+"2_zhuozi": false,
+"3_mubian": false,
+"4_mubian": false,
+"4_zhuozi": false,
+"5_cu": false,
+"5_mubian": false,
+"6_cu": false
+}
+can_take = {
+"1_bu": false,
+"2_sangye": false,
+"3_sangye": false,
+"4_sangye": false,
+"4_shihui": false,
+"5_sangye": false,
+"can_paper": false
+}
+special_place_zone = ["can_paper_place", "1_bu_place", "4_shihui_place", "4_sangye_place", "4_can_place"]
+after_talk_tip_next = {
+"background1": 0,
+"background1.2": 0,
+"background2": 0,
+"background2.2": 0,
+"background3": 0,
+"background3.1": 0,
+"background3.2": 0,
+"background4": 0,
+"background4.2": 0,
+"background4.4": 0,
+"background5": 0,
+"background5.3": 0,
+"background6": 0,
+"background6.2": 0,
+"background6.3": 0
+}

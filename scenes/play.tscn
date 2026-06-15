@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://chdpxi1wn4l6p"]
+
+[ext_resource type="Script" uid="uid://c16we5ob5iu3k" path="res://Scripts/play.gd" id="1_gnllj"]
+[ext_resource type="Texture2D" uid="uid://cpcj7cphe1jeh" path="res://icon.svg" id="1_vw6ye"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnllj"]
+atlas = ExtResource("1_vw6ye")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rongs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnllj")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bi6j1"]
+size = Vector2(132, 128)
+
+[node name="player" type="Area2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_gnllj")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_rongs")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bi6j1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

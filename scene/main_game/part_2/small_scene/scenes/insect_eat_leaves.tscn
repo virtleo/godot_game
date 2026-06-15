@@ -1,0 +1,82 @@
+[gd_scene load_steps=13 format=3 uid="uid://babg7ov28p3ps"]
+
+[ext_resource type="Script" uid="uid://bly4qyj71odaw" path="res://scripts/insect_eat_leaves.gd" id="1_m86ib"]
+[ext_resource type="PackedScene" uid="uid://c4p1m2hisugi0" path="res://scenes/bad_leaf.tscn" id="2_mcrdu"]
+[ext_resource type="PackedScene" uid="uid://5xhkp66q6tqk" path="res://scenes/well_leaf.tscn" id="3_t4dls"]
+[ext_resource type="PackedScene" uid="uid://b665ty0od30el" path="res://scenes/insect_well.tscn" id="4_t4dls"]
+[ext_resource type="PackedScene" uid="uid://dmtifp0303kxc" path="res://scenes/basket.tscn" id="5_t4dls"]
+[ext_resource type="PackedScene" uid="uid://b1syh2ou6n3j3" path="res://scenes/insect_unwell.tscn" id="5_un32h"]
+[ext_resource type="Texture2D" uid="uid://bq5nucjqc6ffm" path="res://AssetBundle/Sprites/好桑叶/喂养一龄蚕的桑叶.png" id="6_5kqiq"]
+[ext_resource type="PackedScene" uid="uid://dsankpw4p8kmj" path="res://scenes/bucket.tscn" id="6_7uxpu"]
+[ext_resource type="AudioStream" uid="uid://drdhndhruuixd" path="res://AssetBundle/Audio/吃零食声 - 日常饮食.mp3" id="8_30pof"]
+[ext_resource type="FontFile" uid="uid://qct6xvfqec2w" path="res://AssetBundle/Uranus_Pixel_11Px.ttf" id="10_l1mhu"]
+
+[sub_resource type="Curve2D" id="Curve2D_mcrdu"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -329, -491, 0, 0, 0, 0, -110, -564, 0, 0, 0, 0, -7.31438, -305.869, 0, 0, 0, 0, 74, -544, 0, 0, 0, 0, 181, -515, 0, 0, 0, 0, 192.392, -358.451, 0, 0, 0, 0, 75.1731, -164.374, 0, 0, 0, 0, 365, -441, 0, 0, 0, 0, 372.996, -324.989, 0, 0, 0, 0, 135.953, -77.3747, 0, 0, 0, 0, 478, -312, 0, 0, 0, 0, 497, -219, 0, 0, 0, 0, 510, -151, 0, 0, 0, 0, 158.529, 30.6579, 0, 0, 0, 0, 452.879, 8.669, 0, 0, 0, 0, 518, 131, 0, 0, 0, 0, 499, 211, 0, 0, 0, 0, 290.509, 138.691, 0, 0, 0, 0, 458, 295, 0, 0, 0, 0, 313.953, 230.471, 0, 0, 0, 0, 185.446, 554.569, 0, 0, 0, 0, 166.343, 263.932, 0, 0, 0, 0, 6, 567, 0, 0, 0, 0, -37.7045, 385.349, 0, 0, 0, 0, 80.3828, 172.152, 0, 0, 0, 0, -120.192, 271.58, 0, 0, 0, 0, -144.504, 603.327, 0, 0, 0, 0, -404.991, 478.085, 0, 0, 0, 0, -454.483, 368.141, 0, 0, 0, 0, -178.367, 234.295, 0, 0, 0, 0, -443, 229, 0, 0, 0, 0, -466, 161, 0, 0, 0, 0, -153.187, 144.427, 0, 0, 0, 0, -528.288, 75.5919, 0, 0, 0, 0, -451.01, -30.5287, 0, 0, 0, 0, -511, -169, 0, 0, 0, 0, -327.713, -123.265, 0, 0, 0, 0, -345.947, -34.3529, 0, 0, 0, 0, -110.641, 66.0315, 0, 0, 0, 0, 10.9197, 12.4932, 0, 0, 0, 0, -371.996, -242.77, 0, 0, 0, 0, -73.3044, -123.265, 0, 0, 0, 0, -181.822, -274.55, 0, 0, 0, 0, -298.191, -283.88, 0, 0, 0, 0, -195.733, -360.363, 0, 0, 0, 0, -424.093, -324.989, 0, 0, 0, 0, -347, -459, 0, 0, 0, 0, -329, -491)
+}
+point_count = 48
+
+[sub_resource type="Curve2D" id="Curve2D_un32h"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -15, -259, 0, 0, 0, 0, 154, -285, 0, 0, 0, 0, 223, -147, 0, 0, 0, 0, 238, -51, 0, 0, 0, 0, 405, 5, 0, 0, 0, 0, 306, 191, 0, 0, 0, 0, 210, 316, 0, 0, 0, 0, 107, 136, 0, 0, 0, 0, 32, 273, 0, 0, 0, 0, -114, 187, 0, 0, 0, 0, -172, 39, 0, 0, 0, 0, -35, -60, 0, 0, 0, 0, -90, -201, 0, 0, 0, 0, -15, -259)
+}
+point_count = 14
+
+[node name="insect_eat_leaves" type="Node2D"]
+script = ExtResource("1_m86ib")
+bad_leaf = ExtResource("2_mcrdu")
+well_leaf = ExtResource("3_t4dls")
+insect_well = ExtResource("4_t4dls")
+insect_unwell = ExtResource("5_un32h")
+bucket_scene = ExtResource("6_7uxpu")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1076.0
+offset_top = -617.0
+offset_right = 236.0
+offset_bottom = 119.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("6_5kqiq")
+
+[node name="basket" parent="." instance=ExtResource("5_t4dls")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(3, 0)
+zoom = Vector2(0.395, 0.395)
+
+[node name="Path2D" type="Path2D" parent="Camera2D"]
+position = Vector2(35.4239, -26.0676)
+scale = Vector2(1.15169, 1.04598)
+curve = SubResource("Curve2D_mcrdu")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Camera2D/Path2D"]
+position = Vector2(-329, -491)
+rotation = -0.321751
+
+[node name="Path2D2" type="Path2D" parent="Camera2D"]
+curve = SubResource("Curve2D_un32h")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Camera2D/Path2D2"]
+position = Vector2(-15, -259)
+rotation = -0.152649
+
+[node name="eat" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_30pof")
+volume_db = -30.0
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = -789.0
+offset_top = 712.0
+offset_right = -601.0
+offset_bottom = 837.0
+theme_override_fonts/font = ExtResource("10_l1mhu")
+theme_override_font_sizes/font_size = 75

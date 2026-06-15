@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://lp07gqodwvjo"]
+
+[ext_resource type="Script" uid="uid://bby3seldkbnqh" path="res://Scripts/drag_item.gd" id="1_o8fak"]
+[ext_resource type="Texture2D" uid="uid://tgnsinb3ftdl" path="res://asset/sprites/Penny_05.png" id="2_ffdsr"]
+
+[node name="DragItem" type="Area2D"]
+script = ExtResource("1_o8fak")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ffdsr")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Texts" load_steps=2 format=3 uid="uid://61swnlnawit0"]
+
+[ext_resource type="Script" uid="uid://dmtugfkfosgwa" path="res://jiesuan/texts.gd" id="1_icefx"]
+
+[resource]
+script = ExtResource("1_icefx")
+content = Array[String](["凡蚕食叶足候，只争时刻。自卵出䖢
+多在辰、巳二时，故老足结茧亦多辰
+巳二时。老足者喉下两唊通明。捉时
+嫩一分则丝少，过老一分又吐去丝，
+茧壳必薄。", "凡结茧必如嘉、湖，方尽其法。他国
+不知用火烘，听蚕结出。甚至丛秆之
+内、箱匣之中，火不经，风不透。故
+所为屯、漳等绢，豫、蜀等绸，皆易
+朽烂。", "若嘉、潮产丝成衣，即入水浣濯百余
+度，其质尚存。初上山时，火分两略
+轻少，引他成绪，蚕恋火意，即时造
+茧，不复缘走。"])

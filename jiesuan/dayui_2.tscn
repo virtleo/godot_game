@@ -1,0 +1,76 @@
+[gd_scene load_steps=7 format=3 uid="uid://dsk2lvw8g2qky"]
+
+[ext_resource type="Script" uid="uid://c4c7pcbnyplr5" path="res://jiesuan/vertical.gd" id="1_scf28"]
+[ext_resource type="Resource" uid="uid://d2q4fu76cryky" path="res://jiesuan/testtexts_2.tres" id="2_ktu7b"]
+[ext_resource type="Texture2D" uid="uid://tsqpmwshvkji" path="res://jiesuan/微信图片_20250331141604.png" id="3_jjrs5"]
+[ext_resource type="FontFile" uid="uid://boc7xjbl7tunj" path="res://jiesuan/俐方体11号（Cubic11）.ttf" id="4_go5nn"]
+[ext_resource type="Script" uid="uid://dpg0ytyailvn7" path="res://Scripts/back_game_button.gd" id="5_8eycp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m1ja5"]
+
+[node name="Control" type="Control" node_paths=PackedStringArray("label", "button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scf28")
+texts = ExtResource("2_ktu7b")
+label = NodePath("Label")
+button = NodePath("Button")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_jjrs5")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 48.0
+offset_right = 496.0
+offset_bottom = 642.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -2
+theme_override_fonts/font = ExtResource("4_go5nn")
+theme_override_font_sizes/font_size = 28
+text = "直   我   我   可   黄   
+到   向   在   惜   色   
+它   着   那   我   的   
+消   一   路   不   树   
+失   条   口   能   林   
+在   路   久   同   里   
+丛   极   久   时   分   
+林   目   伫   去   出   
+深   望   立   涉   两   
+处   去   ，   足   条   
+。   ，       ，   路   
+                ，   "
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 929.0
+offset_top = 451.0
+offset_right = 968.0
+offset_bottom = 555.0
+text = "下
+一
+阶
+段"
+script = ExtResource("5_8eycp")
+path = "res://scene/main_game/part_3/part_3.tscn"
+entry_point = "birth_location"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_m1ja5")
+
+[connection signal="fin" from="." to="." method="_if_fin"]
+[connection signal="gui_input" from="TextureRect" to="." method="_on_texture_rect_gui_input"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

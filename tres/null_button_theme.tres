@@ -1,0 +1,18 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://csod3si6jaiux"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_df1hl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4mht5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4ucc8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_72pbx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iltu5"]
+
+[resource]
+Button/styles/disabled = SubResource("StyleBoxEmpty_df1hl")
+Button/styles/focus = SubResource("StyleBoxEmpty_4mht5")
+Button/styles/hover = SubResource("StyleBoxEmpty_4ucc8")
+Button/styles/normal = SubResource("StyleBoxEmpty_72pbx")
+Button/styles/pressed = SubResource("StyleBoxEmpty_iltu5")

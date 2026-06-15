@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Tips" load_steps=2 format=3 uid="uid://jiknwny8vt33"]
+
+[ext_resource type="Script" uid="uid://c0ykpboirn80f" path="res://Scripts/tip_task/Tips.gd" id="1_m52rr"]
+
+[resource]
+script = ExtResource("1_m52rr")
+content = Array[String](["和宋应星交流", "收获老足（从新盘里直接拿）", "将老足放在簇上", "将火盆烧起来", "和宋应星交流"])
+metadata/_custom_type_script = "uid://dt7nvi7jtm4m7"

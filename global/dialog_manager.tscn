@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3 uid="uid://1v0wx5fy4iqu"]
+
+[ext_resource type="Script" uid="uid://co2iyaovny4mj" path="res://Scripts/dialog_main_manager.gd" id="1_c0chf"]
+
+[node name="DialogManager" type="Node"]
+script = ExtResource("1_c0chf")
+tip_count = {
+"part_1": 0,
+"part_2": 0,
+"part_3": 0,
+"part_4": 0,
+"part_5": 0,
+"part_6": 0
+}
+dialog_index_group = {
+"background1": 0,
+"background1.2": 0,
+"background2": 0,
+"background2.1": 0,
+"background2.2": 0,
+"background2.3": 0,
+"background2.4": 0,
+"background3": 0,
+"background3.1": 0,
+"background3.2": 0,
+"background4": 0,
+"background4.2": 0,
+"background4.3": 0,
+"background4.4": 0,
+"background5": 0,
+"background5.1": 0,
+"background5.2": 0,
+"background5.3": 0,
+"background6": 0,
+"background6.1": 0,
+"background6.2": 0,
+"background6.3": 0
+}

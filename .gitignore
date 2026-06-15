@@ -1,0 +1,10 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Temporary files
+*.tmp
+
+# OS generated files
+Thumbs.db
+.DS_Store

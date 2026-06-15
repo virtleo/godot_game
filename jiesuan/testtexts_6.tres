@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Texts" load_steps=2 format=3 uid="uid://b5jfec6g01qm3"]
+
+[ext_resource type="Script" uid="uid://dmtugfkfosgwa" path="res://jiesuan/texts.gd" id="1_5luki"]
+
+[resource]
+script = ExtResource("1_5luki")
+content = Array[String](["凡茧造三日，则下箔而取之。其壳外
+浮丝一名丝匡者，湖郡老妇贱价买去
+每斤百文，用铜钱坠打成线，织成湖
+绸。去浮之后，其茧必用大盘摊开架
+上，以听治丝、扩绵。
+", "若用厨箱掩盖则浥郁而丝绪断绝矣。
+凡取丝必用圆正独蚕茧，则绪不乱。
+若双茧并四、五蚕共为茧，择去取
+绵用。或以为丝，则粗甚。"])
